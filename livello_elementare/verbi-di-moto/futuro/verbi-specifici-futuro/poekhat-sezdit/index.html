@@ -5,9 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ПОЕХАТЬ / СЪЕЗДИТЬ — FUTURO - LIVE LANGUAGE_RUSSIAN</title>
     <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/access-control.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        document.documentElement.style.visibility = 'hidden';
+        (async () => {
+            const SUPABASE_URL = 'https://itjjgblqdpopzoxqeufd.supabase.co';
+            const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml0ampnYmxxZHBvcHpveHFldWZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA2MTY5OTUsImV4cCI6MjA4NjE5Mjk5NX0.hIcwr45dq4ApcAWH6dP_ZyE9UA7XXQ2jvuEAD1YR5Mc';
+            await new Promise((res, rej) => {
+                const s = document.createElement('script');
+                s.src = 'https://unpkg.com/@supabase/supabase-js@2.46.1/dist/umd/supabase.js';
+                s.onload = res; s.onerror = rej;
+                document.head.appendChild(s);
+            });
+            const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            const { data: { session } } = await client.auth.getSession();
+            if (!session) {
+                window.location.href = '/login.html?redirect=livello_elementare/verbi-di-moto/futuro/verbi-specifici-futuro/poekhat-sezdit';
+            } else {
+                document.documentElement.style.visibility = '';
+            }
+        })();
+    </script>
 </head>
 <body class="page-poekhat-sezdit">
 
@@ -117,7 +138,7 @@
             <h3 class="exercise-title">Поедет в отпуск или съездит на выходные?</h3>
         </article>
 
-        <div class="exercise-panel" id="panel-fut-vs-03" data-access="public" hidden>
+        <div class="exercise-panel" id="panel-fut-vs-03" data-access="student" hidden>
             <section id="ex-flashcards-fut-vs-03">
                 <div class="fca01-header">
                     <h2>Contesto e intenzione</h2>
@@ -159,7 +180,7 @@
             <h3 class="exercise-title">Поеду в Петербург на неделю</h3>
         </article>
 
-        <div class="exercise-panel" id="panel-fut-vs-07" data-access="student" hidden>
+        <div class="exercise-panel" id="panel-fut-vs-07" data-access="paid" hidden>
             <section id="ex-flashcards-fut-vs-07">
                 <div class="fca01-header">
                     <h2>ПОЕХАТЬ: partenza in veicolo senza ritorno immediato</h2>
@@ -201,7 +222,7 @@
             <h3 class="exercise-title">Съезжу на дачу и вернусь вечером</h3>
         </article>
 
-        <div class="exercise-panel" id="panel-fut-vs-08" data-access="paid" hidden>
+        <div class="exercise-panel" id="panel-fut-vs-08" data-access="public" hidden>
             <section id="ex-flashcards-fut-vs-08">
                 <div class="fca01-header">
                     <h2>СЪЕЗДИТЬ: gita in veicolo con ritorno previsto</h2>
