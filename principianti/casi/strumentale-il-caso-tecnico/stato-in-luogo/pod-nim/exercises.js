@@ -3,33 +3,19 @@ import FlashcardExercise from '/assets/js/engines/FlashcardExercise.js';
 import { initPanelManager } from '/assets/js/panel-manager.js';
 
 // ============================================================
-// PANEL 1 — DragDrop · public · "В КОМНАТЕ"
-// Frasi da strumentale doma (pannelli 1 e 3). Distrattori: senso (genere/numero) + forma
-// senza н- (за им, над ей, между ими). Plurale: между X и Y → между ними. Approvato PM 23.11.2026.
+// PANEL 1 — DragDrop · public · "В ГОСТИНОЙ"
+// Frasi da strumentale doma (pannelli 1–3 e pannello 5 «Комната с балконом»). Distrattori: senso (genere/numero)
+// + forma senza н- (за им, над ей, между ими). Plurale: между X и Y → между ними. Schema per stanze approvato PM 29.11.2026.
 // ============================================================
 const P1_INSTR = "Sostituisci il nome con il pronome.";
 const P1_RULE = "Dopo за / перед / над / под / рядом с / между il pronome prende н-: за ним, над ней, между ними.";
 const p1exercises = [
     {
         instruction: P1_INSTR,
-        text: "Ключи лежат за&nbsp;зеркалом. → Ключи лежат {{1}}.",
-        words: ["за ней", "за ним", "за им"],
-        correctAnswers: { 1: "за ним" },
-        explanation: "зеркало (n.) → за ним. " + P1_RULE
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Тумбочка стоит рядом с&nbsp;кроватью. → Тумбочка стоит {{1}}.",
-        words: ["рядом с ним", "рядом с ей", "рядом с ней"],
-        correctAnswers: { 1: "рядом с ней" },
-        explanation: "кровать (f.) → рядом с ней. " + P1_RULE
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Шкаф стоит между дверью и&nbsp;окном. → Шкаф стоит {{1}}.",
-        words: ["между ними", "между ним", "между ими"],
-        correctAnswers: { 1: "между ними" },
-        explanation: "дверь и окно (due oggetti) → между ними. " + P1_RULE
+        text: "Диван стоит перед&nbsp;телевизором. → Диван стоит {{1}}.",
+        words: ["перед ней", "перед им", "перед ним"],
+        correctAnswers: { 1: "перед ним" },
+        explanation: "телевизор (m.) → перед ним. " + P1_RULE
     },
     {
         instruction: P1_INSTR,
@@ -40,38 +26,10 @@ const p1exercises = [
     },
     {
         instruction: P1_INSTR,
-        text: "Диван стоит перед&nbsp;телевизором. → Диван стоит {{1}}.",
-        words: ["перед ней", "перед им", "перед ним"],
-        correctAnswers: { 1: "перед ним" },
-        explanation: "телевизор (m.) → перед ним. " + P1_RULE
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Ванная находится рядом с&nbsp;кухней. → Ванная находится {{1}}.",
-        words: ["рядом с ними", "рядом с ней", "рядом с ей"],
-        correctAnswers: { 1: "рядом с ней" },
-        explanation: "кухня (f.) → рядом с ней. " + P1_RULE
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Коридор находится между кухней и&nbsp;спальней. → Коридор находится {{1}}.",
-        words: ["между ней", "между ними", "между ими"],
+        text: "Ковёр лежит между книжным шкафом и&nbsp;обеденным столом. → Ковёр лежит {{1}}.",
+        words: ["между ним", "между ними", "между ими"],
         correctAnswers: { 1: "между ними" },
-        explanation: "кухня e спальня (due stanze) → между ними. " + P1_RULE
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Лампа висит над&nbsp;столом. → Лампа висит {{1}}.",
-        words: ["над ним", "над ней", "над им"],
-        correctAnswers: { 1: "над ним" },
-        explanation: "стол (m.) → над ним. " + P1_RULE
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Коврик лежит перед&nbsp;холодильником. → Коврик лежит {{1}}.",
-        words: ["перед ними", "перед им", "перед ним"],
-        correctAnswers: { 1: "перед ним" },
-        explanation: "холодильник (m.) → перед ним. " + P1_RULE
+        explanation: "шкаф e стол (due oggetti) → между ними. " + P1_RULE
     },
     {
         instruction: P1_INSTR,
@@ -79,50 +37,161 @@ const p1exercises = [
         words: ["рядом с ним", "рядом с ней", "рядом с ей"],
         correctAnswers: { 1: "рядом с ней" },
         explanation: "картина (f.) → рядом с ней. " + P1_RULE
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Лампа висит над&nbsp;старинным диваном. → Лампа висит {{1}}.",
+        words: ["над ним", "над ней", "над им"],
+        correctAnswers: { 1: "над ним" },
+        explanation: "диван (m.) → над ним. " + P1_RULE
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Кресло стоит рядом с&nbsp;книжной полкой. → Кресло стоит {{1}}.",
+        words: ["рядом с ними", "рядом с ей", "рядом с ней"],
+        correctAnswers: { 1: "рядом с ней" },
+        explanation: "полка (f.) → рядом с ней. " + P1_RULE
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Балконная дверь за&nbsp;шкафом. → Балконная дверь {{1}}.",
+        words: ["за ним", "за ней", "за им"],
+        correctAnswers: { 1: "за ним" },
+        explanation: "шкаф (m.) → за ним. " + P1_RULE
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Книжный стеллаж в&nbsp;углу между балконной дверью и&nbsp;дверью в&nbsp;комнату. → Книжный стеллаж в&nbsp;углу {{1}}.",
+        words: ["между ней", "между ими", "между ними"],
+        correctAnswers: { 1: "между ними" },
+        explanation: "балконная дверь e дверь (due oggetti) → между ними. " + P1_RULE
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Пульт лежит перед&nbsp;новым телевизором. → Пульт лежит {{1}}.",
+        words: ["перед ними", "перед ним", "перед им"],
+        correctAnswers: { 1: "перед ним" },
+        explanation: "телевизор (m.) → перед ним. " + P1_RULE
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Часы висят над&nbsp;старинным камином. → Часы висят {{1}}.",
+        words: ["над ней", "над им", "над ним"],
+        correctAnswers: { 1: "над ним" },
+        explanation: "камин (m.) → над ним. " + P1_RULE
     }
 ];
 
 // ============================================================
-// PANEL 2 — DragDrop · student · "В КВАРТИРЕ"
-// Frasi con aggettivo da strumentale doma (pannelli 2 e 3). Nessuna spiegazione (student).
-// Approvato PM 24.11.2026.
+// PANEL 2 — DragDrop · student · "НА КУХНЕ"
+// Frasi da strumentale doma (pannelli 1–3, 5, 6 «Где кофе?») corrette dalla PM 29.11.2026:
+// мусорное ведро под раковиной, стол перед холодильником, полка над коробками, вытяжка над плитой (frase PM).
+// Nessuna spiegazione (student). Approvato PM 29.11.2026.
 // ============================================================
 const p2exercises = [
     {
         instruction: P1_INSTR,
-        text: "Полка висит рядом с&nbsp;квадратной картиной. → Полка висит {{1}}.",
-        words: ["рядом с ним", "рядом с ней", "рядом с ей"],
-        correctAnswers: { 1: "рядом с ней" }
+        text: "Коврик лежит перед&nbsp;холодильником. → Коврик лежит {{1}}.",
+        words: ["перед ней", "перед ним", "перед им"],
+        correctAnswers: { 1: "перед ним" }
     },
     {
         instruction: P1_INSTR,
-        text: "Ведро стоит под&nbsp;круглой раковиной. → Ведро стоит {{1}}.",
-        words: ["под ним", "под ей", "под ней"],
+        text: "Стол стоит перед&nbsp;холодильником. → Стол стоит {{1}}.",
+        words: ["перед ними", "перед им", "перед ним"],
+        correctAnswers: { 1: "перед ним" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Мусорное ведро стоит под&nbsp;раковиной. → Мусорное ведро стоит {{1}}.",
+        words: ["под ней", "под ним", "под ей"],
         correctAnswers: { 1: "под ней" }
     },
     {
         instruction: P1_INSTR,
-        text: "Зеркало висит между входной дверью и&nbsp;большим окном. → Зеркало висит {{1}}.",
+        text: "Лампа висит над&nbsp;столом. → Лампа висит {{1}}.",
+        words: ["над ним", "над ней", "над им"],
+        correctAnswers: { 1: "над ним" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Кофе рядом с&nbsp;солью. → Кофе {{1}}.",
+        words: ["рядом с ним", "рядом с ей", "рядом с ней"],
+        correctAnswers: { 1: "рядом с ней" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Кофе в&nbsp;шкафу за&nbsp;холодильником. → Кофе в&nbsp;шкафу {{1}}.",
+        words: ["за ней", "за ним", "за им"],
+        correctAnswers: { 1: "за ним" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Соль на&nbsp;верхней полке между сахаром и&nbsp;кофе. → Соль на&nbsp;верхней полке {{1}}.",
+        words: ["между ним", "между ими", "между ними"],
+        correctAnswers: { 1: "между ними" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Полка над&nbsp;коробками с&nbsp;бытовой техникой. → Полка {{1}}.",
+        words: ["над ним", "над ними", "над ими"],
+        correctAnswers: { 1: "над ними" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Кофе на&nbsp;средней полке рядом с&nbsp;кофеваркой. → Кофе на&nbsp;средней полке {{1}}.",
+        words: ["рядом с ней", "рядом с ним", "рядом с ей"],
+        correctAnswers: { 1: "рядом с ней" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Вытяжка над&nbsp;газовой плитой. → Вытяжка {{1}}.",
+        words: ["над ним", "над ей", "над ней"],
+        correctAnswers: { 1: "над ней" }
+    }
+];
+
+// ============================================================
+// PANEL 3 — DragDrop · paid · "ПО КВАРТИРЕ"
+// Ingresso, camera da letto, bagno, appartamento intero. Frasi da strumentale doma (pannelli 1–3, 5)
+// + туалетная бумага (frase PM 26.11.2026). Nessuna spiegazione (paid). Approvato PM 29.11.2026.
+// ============================================================
+const p3exercises = [
+    {
+        instruction: P1_INSTR,
+        text: "Полка для ключей под&nbsp;зеркалом. → Полка для ключей {{1}}.",
+        words: ["под ней", "под им", "под ним"],
+        correctAnswers: { 1: "под ним" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Зеркало между входной дверью и&nbsp;большим окном. → Зеркало {{1}}.",
         words: ["между ними", "между ней", "между ими"],
         correctAnswers: { 1: "между ними" }
     },
     {
         instruction: P1_INSTR,
-        text: "Стул стоит перед&nbsp;большим холодильником. → Стул стоит {{1}}.",
-        words: ["перед ним", "перед ней", "перед им"],
-        correctAnswers: { 1: "перед ним" }
+        text: "Коробки стоят за&nbsp;белым шкафом. → Коробки стоят {{1}}.",
+        words: ["за ними", "за ним", "за им"],
+        correctAnswers: { 1: "за ним" }
     },
     {
         instruction: P1_INSTR,
-        text: "Часы висят над&nbsp;старинным камином. → Часы висят {{1}}.",
-        words: ["над ними", "над им", "над ним"],
-        correctAnswers: { 1: "над ним" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Кладовая находится рядом с&nbsp;новой кухней. → Кладовая находится {{1}}.",
+        text: "Тумбочка стоит рядом с&nbsp;кроватью. → Тумбочка стоит {{1}}.",
         words: ["рядом с ним", "рядом с ней", "рядом с ей"],
         correctAnswers: { 1: "рядом с ней" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Шкаф стоит между дверью и&nbsp;окном. → Шкаф стоит {{1}}.",
+        words: ["между ним", "между ими", "между ними"],
+        correctAnswers: { 1: "между ними" }
+    },
+    {
+        instruction: P1_INSTR,
+        text: "Туалетная бумага в&nbsp;ящике под&nbsp;раковиной. → Туалетная бумага в&nbsp;ящике {{1}}.",
+        words: ["под ней", "под ним", "под ей"],
+        correctAnswers: { 1: "под ней" }
     },
     {
         instruction: P1_INSTR,
@@ -132,41 +201,9 @@ const p2exercises = [
     },
     {
         instruction: P1_INSTR,
-        text: "Ковёр лежит между книжным шкафом и&nbsp;обеденным столом. → Ковёр лежит {{1}}.",
-        words: ["между ним", "между ними", "между ими"],
-        correctAnswers: { 1: "между ними" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Коробки стоят за&nbsp;белым шкафом. → Коробки стоят {{1}}.",
-        words: ["за ним", "за ними", "за им"],
-        correctAnswers: { 1: "за ним" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Пульт лежит перед&nbsp;новым телевизором. → Пульт лежит {{1}}.",
-        words: ["перед ней", "перед ним", "перед им"],
-        correctAnswers: { 1: "перед ним" }
-    }
-];
-
-// ============================================================
-// PANEL 3 — DragDrop · paid · "ВСЁ НА МЕСТЕ"
-// Frasi nuove da strumentale doma p3 (лампа, мусорное ведро, кресло) + ripetizioni dai pannelli 1–2.
-// Nessuna spiegazione (paid). Approvato PM 24.11.2026.
-// ============================================================
-const p3exercises = [
-    {
-        instruction: P1_INSTR,
-        text: "Лампа висит над&nbsp;старинным диваном. → Лампа висит {{1}}.",
-        words: ["над ней", "над им", "над ним"],
-        correctAnswers: { 1: "над ним" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Мусорное ведро стоит рядом с&nbsp;кухонным столом. → Мусорное ведро стоит {{1}}.",
-        words: ["рядом с ним", "рядом с ними", "рядом с им"],
-        correctAnswers: { 1: "рядом с ним" }
+        text: "Ванная находится рядом с&nbsp;кухней. → Ванная находится {{1}}.",
+        words: ["рядом с ней", "рядом с ним", "рядом с ей"],
+        correctAnswers: { 1: "рядом с ней" }
     },
     {
         instruction: P1_INSTR,
@@ -176,82 +213,69 @@ const p3exercises = [
     },
     {
         instruction: P1_INSTR,
-        text: "Кресло стоит рядом с&nbsp;книжной полкой. → Кресло стоит {{1}}.",
-        words: ["рядом с ним", "рядом с ней", "рядом с ей"],
-        correctAnswers: { 1: "рядом с ней" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Ведро стоит под&nbsp;круглой раковиной. → Ведро стоит {{1}}.",
-        words: ["под ней", "под ними", "под ей"],
-        correctAnswers: { 1: "под ней" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Тумбочка стоит рядом с&nbsp;кроватью. → Тумбочка стоит {{1}}.",
-        words: ["рядом с ним", "рядом с ей", "рядом с ней"],
-        correctAnswers: { 1: "рядом с ней" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Шкаф стоит между дверью и&nbsp;окном. → Шкаф стоит {{1}}.",
-        words: ["между ними", "между ним", "между ими"],
-        correctAnswers: { 1: "между ними" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Полотенце висит за&nbsp;душевой кабиной. → Полотенце висит {{1}}.",
-        words: ["за ним", "за ей", "за ней"],
-        correctAnswers: { 1: "за ней" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Коврик лежит перед&nbsp;холодильником. → Коврик лежит {{1}}.",
-        words: ["перед ней", "перед ним", "перед им"],
-        correctAnswers: { 1: "перед ним" }
-    },
-    {
-        instruction: P1_INSTR,
-        text: "Зеркало висит между входной дверью и&nbsp;большим окном. → Зеркало висит {{1}}.",
-        words: ["между ней", "между ими", "между ними"],
+        text: "В&nbsp;коридоре между ванной и&nbsp;спальней — большое зеркало. → Зеркало {{1}}.",
+        words: ["между ним", "между ими", "между ними"],
         correctAnswers: { 1: "между ними" }
     }
 ];
 
 // ============================================================
-// PANEL 4 — Flashcard · public · "ПОРЯДОК В ДОМЕ"
-// Fronte = frase dai pannelli 1–3 senza verbo; retro = frase con pronome.
-// Distrattori: genere/numero + forma senza н-. Approvato PM 24.11.2026.
+// PANEL 4 — Flashcard · public · "В ГОСТИНОЙ"
+// Fronte = frase senza verbo (soggiorno); retro = frase con pronome. 4 frasi nuove (doma p2, p5) + 6 ripetizioni
+// dal pannello 1. Distrattori: genere/numero + forma senza н-. Approvato PM 29.11.2026.
 // ============================================================
 const P4_RULE = " Dopo за / перед / над / под / рядом с / между il pronome prende н-: за ним, над ней, между ними.";
 const p4cards = [
-    { front: "Ключи за зеркалом", back: "Ключи за ним", distractors: ["Ключи за ней", "Ключи за им"], explanation: "зеркало (n.) → за ним." + P4_RULE },
-    { front: "Шкаф между дверью и окном", back: "Шкаф между ними", distractors: ["Шкаф между ним", "Шкаф между ими"], explanation: "дверь и окно (due oggetti) → между ними." + P4_RULE },
-    { front: "Картина над полкой", back: "Картина над ней", distractors: ["Картина над ним", "Картина над ей"], explanation: "полка (f.) → над ней." + P4_RULE },
-    { front: "Ведро под круглой раковиной", back: "Ведро под ней", distractors: ["Ведро под ним", "Ведро под ей"], explanation: "раковина (f.) → под ней." + P4_RULE },
-    { front: "Стул перед большим холодильником", back: "Стул перед ним", distractors: ["Стул перед ней", "Стул перед им"], explanation: "холодильник (m.) → перед ним." + P4_RULE },
+    { front: "Полка рядом с квадратной картиной", back: "Полка рядом с ней", distractors: ["Полка рядом с ним", "Полка рядом с ей"], explanation: "картина (f.) → рядом с ней." + P4_RULE },
+    { front: "Маленький круглый ковёр перед бархатным креслом", back: "Маленький круглый ковёр перед ним", distractors: ["Маленький круглый ковёр перед ней", "Маленький круглый ковёр перед им"], explanation: "кресло (n.) → перед ним." + P4_RULE },
     { front: "Ковёр между книжным шкафом и обеденным столом", back: "Ковёр между ними", distractors: ["Ковёр между ним", "Ковёр между ими"], explanation: "шкаф e стол (due oggetti) → между ними." + P4_RULE },
-    { front: "Часы рядом с картиной", back: "Часы рядом с ней", distractors: ["Часы рядом с ним", "Часы рядом с ей"], explanation: "картина (f.) → рядом с ней." + P4_RULE },
-    { front: "Коробки за белым шкафом", back: "Коробки за ним", distractors: ["Коробки за ними", "Коробки за им"], explanation: "шкаф (m.) → за ним." + P4_RULE },
-    { front: "Коридор между кухней и спальней", back: "Коридор между ними", distractors: ["Коридор между ней", "Коридор между ими"], explanation: "кухня e спальня (due stanze) → между ними." + P4_RULE },
-    { front: "Кресло рядом с книжной полкой", back: "Кресло рядом с ней", distractors: ["Кресло рядом с ним", "Кресло рядом с ей"], explanation: "полка (f.) → рядом с ней." + P4_RULE }
+    { front: "Высокая лампа рядом с книжным стеллажом", back: "Высокая лампа рядом с ним", distractors: ["Высокая лампа рядом с ней", "Высокая лампа рядом с им"], explanation: "стеллаж (m.) → рядом с ним." + P4_RULE },
+    { front: "Большая картина над журнальным столиком", back: "Большая картина над ним", distractors: ["Большая картина над ней", "Большая картина над им"], explanation: "столик (m.) → над ним." + P4_RULE },
+    { front: "Диван перед телевизором", back: "Диван перед ним", distractors: ["Диван перед ней", "Диван перед им"], explanation: "телевизор (m.) → перед ним." + P4_RULE },
+    { front: "Книжный стеллаж между балконной дверью и дверью в комнату", back: "Книжный стеллаж между ними", distractors: ["Книжный стеллаж между ней", "Книжный стеллаж между ими"], explanation: "балконная дверь e дверь (due oggetti) → между ними." + P4_RULE },
+    { front: "Картина над полкой", back: "Картина над ней", distractors: ["Картина над ним", "Картина над ей"], explanation: "полка (f.) → над ней." + P4_RULE },
+    { front: "Балконная дверь за шкафом", back: "Балконная дверь за ним", distractors: ["Балконная дверь за ней", "Балконная дверь за им"], explanation: "шкаф (m.) → за ним." + P4_RULE },
+    { front: "Часы над старинным камином", back: "Часы над ним", distractors: ["Часы над ними", "Часы над им"], explanation: "камин (m.) → над ним." + P4_RULE }
 ];
 
 // ============================================================
-// PANEL 5 — Flashcard · student
-// TODO: contenuto da approvare con PM (tabella → «да» → scrivere)
+// PANEL 5 — Flashcard · student · "НА КУХНЕ"
+// Le stesse 10 frasi del pannello 2 (cucina), senza verbo. Nessuna spiegazione (student). Approvato PM 29.11.2026.
 // ============================================================
-const p5cards = [];
+const p5cards = [
+    { front: "Коврик перед холодильником", back: "Коврик перед ним", distractors: ["Коврик перед ней", "Коврик перед им"] },
+    { front: "Стол перед холодильником", back: "Стол перед ним", distractors: ["Стол перед ними", "Стол перед им"] },
+    { front: "Мусорное ведро под раковиной", back: "Мусорное ведро под ней", distractors: ["Мусорное ведро под ним", "Мусорное ведро под ей"] },
+    { front: "Лампа над столом", back: "Лампа над ним", distractors: ["Лампа над ней", "Лампа над им"] },
+    { front: "Кофе рядом с солью", back: "Кофе рядом с ней", distractors: ["Кофе рядом с ним", "Кофе рядом с ей"] },
+    { front: "Кофе в шкафу за холодильником", back: "Кофе в шкафу за ним", distractors: ["Кофе в шкафу за ней", "Кофе в шкафу за им"] },
+    { front: "Соль на верхней полке между сахаром и кофе", back: "Соль на верхней полке между ними", distractors: ["Соль на верхней полке между ним", "Соль на верхней полке между ими"] },
+    { front: "Полка над коробками с бытовой техникой", back: "Полка над ними", distractors: ["Полка над ним", "Полка над ими"] },
+    { front: "Кофе на средней полке рядом с кофеваркой", back: "Кофе на средней полке рядом с ней", distractors: ["Кофе на средней полке рядом с ним", "Кофе на средней полке рядом с ей"] },
+    { front: "Вытяжка над газовой плитой", back: "Вытяжка над ней", distractors: ["Вытяжка над ним", "Вытяжка над ей"] }
+];
 
 // ============================================================
-// PANEL 6 — Flashcard · paid
-// TODO: contenuto da approvare con PM (tabella → «да» → scrivere)
+// PANEL 6 — Flashcard · paid · "ПО КВАРТИРЕ"
+// Le stesse 10 frasi del pannello 3 (ingresso, camera, bagno), senza verbo. Nessuna spiegazione (paid). Approvato PM 29.11.2026.
 // ============================================================
-const p6cards = [];
+const p6cards = [
+    { front: "Полка для ключей под зеркалом", back: "Полка для ключей под ним", distractors: ["Полка для ключей под ней", "Полка для ключей под им"] },
+    { front: "Зеркало между входной дверью и большим окном", back: "Зеркало между ними", distractors: ["Зеркало между ней", "Зеркало между ими"] },
+    { front: "Коробки за белым шкафом", back: "Коробки за ним", distractors: ["Коробки за ними", "Коробки за им"] },
+    { front: "Тумбочка рядом с кроватью", back: "Тумбочка рядом с ней", distractors: ["Тумбочка рядом с ним", "Тумбочка рядом с ей"] },
+    { front: "Шкаф между дверью и окном", back: "Шкаф между ними", distractors: ["Шкаф между ним", "Шкаф между ими"] },
+    { front: "Туалетная бумага в ящике под раковиной", back: "Туалетная бумага в ящике под ней", distractors: ["Туалетная бумага в ящике под ним", "Туалетная бумага в ящике под ей"] },
+    { front: "Полотенце за душевой кабиной", back: "Полотенце за ней", distractors: ["Полотенце за ним", "Полотенце за ей"] },
+    { front: "Ванная рядом с кухней", back: "Ванная рядом с ней", distractors: ["Ванная рядом с ним", "Ванная рядом с ей"] },
+    { front: "Коридор между кухней и спальней", back: "Коридор между ними", distractors: ["Коридор между ней", "Коридор между ими"] },
+    { front: "Зеркало в коридоре между ванной и спальней", back: "Зеркало в коридоре между ними", distractors: ["Зеркало в коридоре между ним", "Зеркало в коридоре между ими"] }
+];
 
 // ============================================================
 // PANEL 7 — Quiz misto (multiple choice + match + write) · public
-// TODO: contenuto in attesa di materiale da PM
+// «ТЕСТ»: 10 MC + 10 match + 10 write, frasi da tutte le stanze (pannelli 1–6). Approvato PM 29.11.2026.
+// Controllo morbido: maiuscole, ё/е, punto finale e spazi non contano (come na-nyom).
 // 0-(MC_END-1):          multiple choice
 // MC_END-(MATCH_END-1):  match game
 // MATCH_END onwards:     text input
@@ -267,16 +291,49 @@ function initPanelPronStr7() {
 
     let currentCard = 0;
 
-    const multipleChoiceData = [];
-    const matchPairs = [];
-    const quizData = [];
+    const multipleChoiceData = [
+        { question: "Лампа висит над старинным диваном. → Лампа висит ___.", options: ["над ней", "над ним", "над им"], answer: "над ним" },
+        { question: "Вытяжка над газовой плитой. → Вытяжка ___.", options: ["над ней", "над ним", "над ей"], answer: "над ней" },
+        { question: "Шкаф стоит между дверью и окном. → Шкаф стоит ___.", options: ["между ним", "между ими", "между ними"], answer: "между ними" },
+        { question: "Кресло стоит рядом с книжной полкой. → Кресло стоит ___.", options: ["рядом с ним", "рядом с ней", "рядом с ей"], answer: "рядом с ней" },
+        { question: "Мусорное ведро стоит под раковиной. → Мусорное ведро стоит ___.", options: ["под ним", "под ей", "под ней"], answer: "под ней" },
+        { question: "Тумбочка стоит рядом с кроватью. → Тумбочка стоит ___.", options: ["рядом с ней", "рядом с ним", "рядом с ей"], answer: "рядом с ней" },
+        { question: "Полка над коробками с бытовой техникой. → Полка ___.", options: ["над ними", "над ним", "над ими"], answer: "над ними" },
+        { question: "Пульт лежит перед новым телевизором. → Пульт лежит ___.", options: ["перед ней", "перед им", "перед ним"], answer: "перед ним" },
+        { question: "Полотенце висит за душевой кабиной. → Полотенце висит ___.", options: ["за ним", "за ней", "за ей"], answer: "за ней" },
+        { question: "Часы висят над старинным камином. → Часы висят ___.", options: ["над ней", "над им", "над ним"], answer: "над ним" }
+    ];
+    const matchPairs = [
+        { left: "Диван перед телевизором", right: "Диван перед ним" },
+        { left: "Картина над полкой", right: "Картина над ней" },
+        { left: "Ковёр между книжным шкафом и обеденным столом", right: "Ковёр между ними" },
+        { left: "Балконная дверь за шкафом", right: "Балконная дверь за ним" },
+        { left: "Кофе рядом с солью", right: "Кофе рядом с ней" },
+        { left: "Стол перед холодильником", right: "Стол перед ним" },
+        { left: "Соль на верхней полке между сахаром и кофе", right: "Соль на верхней полке между ними" },
+        { left: "Полка для ключей под зеркалом", right: "Полка для ключей под ним" },
+        { left: "Ванная рядом с кухней", right: "Ванная рядом с ней" },
+        { left: "Коридор между кухней и спальней", right: "Коридор между ними" }
+    ];
+    const quizData = [
+        { id: "pron-str-001", promptPrefix: "Кофе в шкафу за холодильником. → Кофе в шкафу ", promptSuffix: ".", answers: ["за ним"] },
+        { id: "pron-str-002", promptPrefix: "Книжный стеллаж в углу между балконной дверью и дверью в комнату. → Книжный стеллаж в углу ", promptSuffix: ".", answers: ["между ними"] },
+        { id: "pron-str-003", promptPrefix: "Туалетная бумага в ящике под раковиной. → Туалетная бумага в ящике ", promptSuffix: ".", answers: ["под ней"] },
+        { id: "pron-str-004", promptPrefix: "Высокая лампа рядом с книжным стеллажом. → Высокая лампа ", promptSuffix: ".", answers: ["рядом с ним"] },
+        { id: "pron-str-005", promptPrefix: "Лампа висит над столом. → Лампа висит ", promptSuffix: ".", answers: ["над ним"] },
+        { id: "pron-str-006", promptPrefix: "Зеркало между входной дверью и большим окном. → Зеркало ", promptSuffix: ".", answers: ["между ними"] },
+        { id: "pron-str-007", promptPrefix: "Большая картина над журнальным столиком. → Большая картина ", promptSuffix: ".", answers: ["над ним"] },
+        { id: "pron-str-008", promptPrefix: "Кофе на средней полке рядом с кофеваркой. → Кофе на средней полке ", promptSuffix: ".", answers: ["рядом с ней"] },
+        { id: "pron-str-009", promptPrefix: "Коробки стоят за белым шкафом. → Коробки стоят ", promptSuffix: ".", answers: ["за ним"] },
+        { id: "pron-str-010", promptPrefix: "Маленький круглый ковёр перед бархатным креслом. → Маленький круглый ковёр ", promptSuffix: ".", answers: ["перед ним"] }
+    ];
 
     const MC_END      = multipleChoiceData.length;
     const MATCH_END   = MC_END + matchPairs.length;
     const TOTAL_CARDS = MATCH_END + quizData.length;
 
     function normalizeInput(str) {
-        return str.trim().replace(/\s+/g, ' ');
+        return str.trim().replace(/\s+/g, ' ').replace(/[.!]+$/, '').toLowerCase().replace(/ё/g, 'е');
     }
 
     function ensureCardTitle(card, index) {
@@ -506,7 +563,7 @@ function initPanelPronStr7() {
                 const input   = card.querySelector('.quiz-input');
                 const fb      = card.querySelector('.quiz-feedback');
                 const userAnswer = normalizeInput(input.value);
-                const isCorrect  = item.answers.some(ans => userAnswer === ans);
+                const isCorrect  = item.answers.some(ans => userAnswer === normalizeInput(ans));
                 if (isCorrect) {
                     input.classList.remove('incorrect');
                     input.classList.add('correct');
