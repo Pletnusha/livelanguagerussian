@@ -189,13 +189,31 @@ const p4cards = [
 ];
 
 // ============================================================
+// PANEL 5 — Flashcard · paid
+// «РЕМОНТ В СТАРОМ ДОМЕ» · senza spiegazioni. Stessa base НСВ senza prefisso in ogni frase (красим, белила, плела, стирала, сушим): decidono solo le parole dipendenti; «не-» non è prefisso; dipendente prima del nome. Nuovo: белёный / белённый, сушёный / сушённый. Approvato PM 29.11.2026.
+// ============================================================
+const p5cards = [
+    { front: "В&nbsp;старом доме все полы ___: так было принято в&nbsp;деревне.", back: "крашеные", distractors: ["крашенные", "покрашеные"] },
+    { front: "Мастера мы не&nbsp;звали, красим сами: полы, ___ масляной краской, будут сохнуть два дня.", back: "крашенные", distractors: ["крашеные", "покрашеные"] },
+    { front: "Стены на&nbsp;кухне ___&nbsp;— бабушка белила их каждую весну.", back: "белёные", distractors: ["белённые", "побелёные"] },
+    { front: "Белим стены и&nbsp;сейчас, по&nbsp;старинке: стены, ___ известью, пахнут чистотой.", back: "белённые", distractors: ["белёные", "побелёные"] },
+    { front: "Доски на&nbsp;веранде не&nbsp;красили ни&nbsp;разу, и&nbsp;теперь под&nbsp;ногами скрипят ___ доски.", back: "некрашеные", distractors: ["некрашенные", "непокрашеные"] },
+    { front: "Коврики бабушка плела сама, и&nbsp;у&nbsp;кровати до&nbsp;сих пор лежит ___ коврик.", back: "плетёный", distractors: ["плетённый", "сплетёный"] },
+    { front: "Плела она и&nbsp;половики: половик, ___ из&nbsp;лоскутов, лежит у&nbsp;порога.", back: "плетённый", distractors: ["плетёный", "сплетёный"] },
+    { front: "Гладить рубашку никто не&nbsp;стал, и&nbsp;в&nbsp;шкафу висела ___ рубашка.", back: "неглаженая", distractors: ["неглаженная", "невыглаженая"] },
+    { front: "Новые шторы бабушка не&nbsp;покупала, а&nbsp;стирала старые: ___ много раз шторы совсем выцвели.", back: "стиранные", distractors: ["стираные", "постираные"] },
+    { front: "Травы мы сушим сами, без&nbsp;сушилки: ___ на&nbsp;солнце травы висят на&nbsp;чердаке.", back: "сушённые", distractors: ["сушёные", "высушеные"] }
+];
+
+// ============================================================
 // PANEL MANAGER
 // ============================================================
 const initializers = {
     'panel-mor-1': () => new DragDropExercise({ rootId: 'ex-dragdrop-mor-01', exercises: p1exercises }),
     'panel-mor-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-mor-02', exercises: p2exercises }),
     'panel-mor-3': () => new FlashcardExercise({ rootId: 'ex-flashcards-mor-03', cards: p3cards }),
-    'panel-mor-4': () => new FlashcardExercise({ rootId: 'ex-flashcards-mor-04', cards: p4cards })
+    'panel-mor-4': () => new FlashcardExercise({ rootId: 'ex-flashcards-mor-04', cards: p4cards }),
+    'panel-mor-5': () => new FlashcardExercise({ rootId: 'ex-flashcards-mor-05', cards: p5cards })
 };
 
 initPanelManager({ initializers, enableAccessControl: true });
