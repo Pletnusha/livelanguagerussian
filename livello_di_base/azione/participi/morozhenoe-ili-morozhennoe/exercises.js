@@ -88,10 +88,78 @@ const p1exercises = [
 ];
 
 // ============================================================
+// PANEL 2 — DragDrop · student
+// «СОБЕСЕДОВАНИЕ» · н ↔ нн, senza spiegazioni. Lessico nuovo: глаженый, стриженый, рваный, кошеный, жареный (№10 «жаренным на масле»: НСВ + parole dipendenti). Frasi composte con permesso PM. Approvato PM 29.11.2026.
+// ============================================================
+const p2exercises = [
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Марко достаёт из&nbsp;шкафа чистую {{1}} рубашку: завтра у&nbsp;него собеседование.",
+        words: ["выглаженую", "глаженую", "глаженную"],
+        correctAnswers: { 1: "глаженую" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Брюки, {{1}} мамой ещё вечером, висят на&nbsp;стуле.",
+        words: ["глаженые", "выглаженые", "выглаженные"],
+        correctAnswers: { 1: "выглаженные" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Вчера Марко подстригся, и&nbsp;теперь из&nbsp;зеркала на&nbsp;него смотрит {{1}} молодой человек.",
+        words: ["подстриженный", "стриженный", "подстриженый"],
+        correctAnswers: { 1: "подстриженный" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "У&nbsp;Паши, друга Марко, {{1}} затылок и&nbsp;длинная чёлка.",
+        words: ["стриженый", "подстриженый", "стриженный"],
+        correctAnswers: { 1: "стриженый" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "{{1}} джинсы на&nbsp;собеседование не&nbsp;надевают.",
+        words: ["рванные", "порваные", "рваные"],
+        correctAnswers: { 1: "рваные" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Джинсы, {{1}} собакой, Марко выбросил ещё весной.",
+        words: ["рваные", "порванные", "порваные"],
+        correctAnswers: { 1: "порванные" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "У&nbsp;входа в&nbsp;офис пахнет {{1}} травой.",
+        words: ["кошенной", "кошеной", "скошеной"],
+        correctAnswers: { 1: "кошеной" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Траву, {{1}} утром, садовник уже собрал в&nbsp;мешки.",
+        words: ["скошенную", "кошеную", "скошеную"],
+        correctAnswers: { 1: "скошенную" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "В&nbsp;кафе напротив офиса всегда пахнет {{1}} кофе.",
+        words: ["поджареным", "жаренным", "жареным"],
+        correctAnswers: { 1: "жареным" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "После собеседования Марко съест бутерброд с&nbsp;хлебом, {{1}} на&nbsp;сливочном масле.",
+        words: ["жаренным", "жареным", "поджареным"],
+        correctAnswers: { 1: "жаренным" }
+    }
+];
+
+// ============================================================
 // PANEL MANAGER
 // ============================================================
 const initializers = {
-    'panel-mor-1': () => new DragDropExercise({ rootId: 'ex-dragdrop-mor-01', exercises: p1exercises })
+    'panel-mor-1': () => new DragDropExercise({ rootId: 'ex-dragdrop-mor-01', exercises: p1exercises }),
+    'panel-mor-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-mor-02', exercises: p2exercises })
 };
 
 initPanelManager({ initializers, enableAccessControl: true });
