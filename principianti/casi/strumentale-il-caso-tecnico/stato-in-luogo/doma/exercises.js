@@ -386,7 +386,8 @@ const p9gaps = {
 
 // ============================================================
 // PANEL 10 — Quiz misto (multiple choice + match + write) · public
-// TODO: contenuto in attesa di materiale da PM
+// Test 10 + 10 + 10 dalle frasi dei pannelli 5–9 (approvato da PM 29.11.2026).
+// Scelta multipla: errore di senso = altro caso di luogo, errore di forma = desinenza strumentale sbagliata.
 // 0-(MC_END-1):          multiple choice
 // MC_END-(MATCH_END-1):  match game
 // MATCH_END onwards:     text input
@@ -402,16 +403,49 @@ function initPanelDom10() {
 
     let currentCard = 0;
 
-    const multipleChoiceData = [];
-    const matchPairs = [];
-    const quizData = [];
+    const multipleChoiceData = [
+        { question: "Тарелки — в шкафу над ___.", options: ["раковине", "раковиной", "раковином"], answer: "раковиной" },
+        { question: "Шампунь — на полке между душем и ___.", options: ["стиральной машине", "стиральным машином", "стиральной машиной"], answer: "стиральной машиной" },
+        { question: "Чистые полотенца — за ___.", options: ["дверью", "двери", "дверем"], answer: "дверью" },
+        { question: "Нож — в ящике под ___.", options: ["микроволновкой", "микроволновке", "микроволновком"], answer: "микроволновкой" },
+        { question: "Может, пульт между окном и ___?", options: ["диване", "диваной", "диваном"], answer: "диваном" },
+        { question: "Перед ___ — маленький круглый ковёр.", options: ["бархатном кресле", "бархатным креслом", "бархатной креслой"], answer: "бархатным креслом" },
+        { question: "Сыр? Рядом со ___. Кот его уже ест.", options: ["старом коте", "старой котой", "старым котом"], answer: "старым котом" },
+        { question: "Посмотри в шкафу за ___.", options: ["холодильником", "холодильнике", "холодильникой"], answer: "холодильником" },
+        { question: "В коридоре между ванной и ___ — большое зеркало.", options: ["спальне", "спальней", "спальнем"], answer: "спальней" },
+        { question: "Там за ___ сидит старый кот.", options: ["обеденном столе", "обеденным столом", "обеденной столой"], answer: "обеденным столом" }
+    ];
+    const matchPairs = [
+        { left: "зеркало", right: "под зеркалом" },
+        { left: "дверь", right: "за дверью" },
+        { left: "шампунь", right: "рядом с шампунем" },
+        { left: "спальня", right: "между ванной и спальней" },
+        { left: "плита", right: "рядом с плитой" },
+        { left: "душ", right: "между душем и стиральной машиной" },
+        { left: "стиральная машина", right: "над стиральной машиной" },
+        { left: "журнальный столик", right: "над журнальным столиком" },
+        { left: "полотенца", right: "рядом с полотенцами" },
+        { left: "старый кот", right: "рядом со старым котом" }
+    ];
+    const quizData = [
+        { id: "strum-dom-001", promptPrefix: "На кухне есть плита. Открывашка — в ящике рядом с ", promptSuffix: ".", answers: ["плитой"] },
+        { id: "strum-dom-002", promptPrefix: "В ванной есть зеркало. Зубная паста — на полке под ", promptSuffix: ".", answers: ["зеркалом"] },
+        { id: "strum-dom-003", promptPrefix: "В комнате большое окно. Ваза — между ", promptSuffix: " и диваном.", answers: ["окном", "большим окном"] },
+        { id: "strum-dom-004", promptPrefix: "У нас новая кофеварка. Бокалы — на полке над ", promptSuffix: ".", answers: ["новой кофеваркой", "кофеваркой"] },
+        { id: "strum-dom-005", promptPrefix: "Это старый кот. Сыр — рядом со ", promptSuffix: ".", answers: ["старым котом"] },
+        { id: "strum-dom-006", promptPrefix: "В спальне большая кровать. Кофе — рядом с ", promptSuffix: ".", answers: ["кроватью", "большой кроватью"] },
+        { id: "strum-dom-007", promptPrefix: "В коридоре большое зеркало. Под ", promptSuffix: " — узкая полка для ключей.", answers: ["зеркалом", "большим зеркалом"] },
+        { id: "strum-dom-008", promptPrefix: "В углу книжный стеллаж. Рядом с ", promptSuffix: " — высокая лампа.", answers: ["книжным стеллажом", "стеллажом"] },
+        { id: "strum-dom-009", promptPrefix: "В ванной есть душ. Шампунь — на полке рядом с ", promptSuffix: ".", answers: ["душем"] },
+        { id: "strum-dom-010", promptPrefix: "В шкафу лежат полотенца. Салфетки — рядом с ", promptSuffix: ".", answers: ["полотенцами"] }
+    ];
 
     const MC_END      = multipleChoiceData.length;
     const MATCH_END   = MC_END + matchPairs.length;
     const TOTAL_CARDS = MATCH_END + quizData.length;
 
     function normalizeInput(str) {
-        return str.trim().replace(/\s+/g, ' ');
+        return str.trim().replace(/\s+/g, ' ').replace(/[.!]+$/, '').toLowerCase().replace(/ё/g, 'е');
     }
 
     function ensureCardTitle(card, index) {
@@ -641,7 +675,7 @@ function initPanelDom10() {
                 const input   = card.querySelector('.quiz-input');
                 const fb      = card.querySelector('.quiz-feedback');
                 const userAnswer = normalizeInput(input.value);
-                const isCorrect  = item.answers.some(ans => userAnswer === ans);
+                const isCorrect  = item.answers.some(ans => userAnswer === normalizeInput(ans));
                 if (isCorrect) {
                     input.classList.remove('incorrect');
                     input.classList.add('correct');
