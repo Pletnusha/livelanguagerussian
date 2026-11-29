@@ -155,11 +155,47 @@ const p2exercises = [
 ];
 
 // ============================================================
+// PANEL 3 — Flashcard · public
+// «В СТАРОМ ГОРОДКЕ» · н ↔ нн con «ё»: мощёный, плетёный, гружёный, пилёный, кипячёный; con spiegazioni. Frasi composte con permesso PM. Approvato PM 29.11.2026.
+// ============================================================
+const p3cards = [
+    { front: "Туристы гуляют по&nbsp;___ улицам старого городка.", back: "мощёным", distractors: ["мощённым", "вымощеным"], explanation: "Che strade? мостить, senza prefisso né parole dipendenti → una «н»." },
+    { front: "Главная площадь, ___ камнем ещё в&nbsp;девятнадцатом веке,&nbsp;— самое красивое место в&nbsp;городе.", back: "вымощенная", distractors: ["вымощеная", "мощёная"], explanation: "Prefisso вы- e parole dipendenti («камнем», «в XIX веке») → due «н»." },
+    { front: "На&nbsp;рынке бабушки продают ___ корзины.", back: "плетёные", distractors: ["плетённые", "сплетёные"], explanation: "Che cestini? плести, nessun prefisso → una «н». La «ё» non cambia la regola." },
+    { front: "Аня купила корзину, ___ из&nbsp;ивовой лозы, и&nbsp;положит в&nbsp;неё яблоки.", back: "сплетённую", distractors: ["сплетёную", "плетёную"], explanation: "сплести è perfettivo (с-), e c'è «из ивовой лозы» → due «н»." },
+    { front: "Мимо рынка медленно едет ___ машина.", back: "гружёная", distractors: ["гружённая", "нагруженая"], explanation: "Un camion carico: qualità, грузить senza prefisso → una «н»." },
+    { front: "Вчера мы видели грузовик, ___ до&nbsp;самого верха арбузами.", back: "нагруженный", distractors: ["нагруженый", "гружёный"], explanation: "Prefisso на- e parole dipendenti → due «н»." },
+    { front: "В&nbsp;гостевом доме у&nbsp;печки лежат ___ дрова.", back: "пилёные", distractors: ["пилённые", "распиленые"], explanation: "Legna segata: qualità, пилить senza prefisso → una «н»." },
+    { front: "Брёвна, ___ хозяином ещё летом, сохнут под&nbsp;навесом.", back: "распиленные", distractors: ["распиленые", "пилёные"], explanation: "Prefisso рас- e «хозяином», «летом» → due «н»." },
+    { front: "Утром хозяйка всегда ставит на&nbsp;стол графин с&nbsp;___ водой.", back: "кипячёной", distractors: ["кипячённой", "вскипячёной"], explanation: "Acqua bollita: qualità, кипятить senza prefisso → una «н»." },
+    { front: "Воду, ___ в&nbsp;старом самоваре, гости пили с&nbsp;мёдом.", back: "вскипячённую", distractors: ["вскипячёную", "кипячёную"], explanation: "Prefisso вс- e «в старом самоваре» → due «н»." }
+];
+
+// ============================================================
+// PANEL 4 — Flashcard · student
+// «НА ДАЧЕ В ОКТЯБРЕ» · senza spiegazioni. Nuovo (4): квашеный / заквашенный, солёный / засоленный; ripasso (6) dai pannelli 1–2: вязаный, покрашенный, стираное, скошенное, сломанные, мороженые. Approvato PM 29.11.2026.
+// ============================================================
+const p4cards = [
+    { front: "В&nbsp;погребе у&nbsp;соседки всегда стоит бочка с&nbsp;___ капустой.", back: "квашеной", distractors: ["квашенной", "заквашеной"] },
+    { front: "Капусту, ___ ещё в&nbsp;сентябре, соседка достанет к&nbsp;Новому году.", back: "заквашенную", distractors: ["заквашеную", "квашеную"] },
+    { front: "На&nbsp;столе стоит банка ___ огурцов.", back: "солёных", distractors: ["солённых", "засоленых"] },
+    { front: "Огурцы, ___ по&nbsp;бабушкиному рецепту, получились хрустящими.", back: "засоленные", distractors: ["засоленые", "солёные"] },
+    { front: "Вечером будет прохладно, и&nbsp;дед наденет ___ свитер.", back: "вязаный", distractors: ["вязанный", "связаный"] },
+    { front: "Скамейку, ___ в&nbsp;зелёный цвет весной, пора красить снова.", back: "покрашенную", distractors: ["покрашеную", "крашеную"] },
+    { front: "Вчера мы сняли с&nbsp;верёвки ___ бельё.", back: "стираное", distractors: ["стиранное", "постираное"] },
+    { front: "Сено, ___ в&nbsp;августе, лежит под&nbsp;навесом.", back: "скошенное", distractors: ["скошеное", "кошеное"] },
+    { front: "Ночью был сильный ветер, и&nbsp;утром мы собрали во&nbsp;дворе все ___ ветки.", back: "сломанные", distractors: ["сломаные", "ломанные"] },
+    { front: "В&nbsp;морозилке лежат ___ ягоды&nbsp;— соседка собрала их ещё летом.", back: "мороженые", distractors: ["мороженные", "замороженые"] }
+];
+
+// ============================================================
 // PANEL MANAGER
 // ============================================================
 const initializers = {
     'panel-mor-1': () => new DragDropExercise({ rootId: 'ex-dragdrop-mor-01', exercises: p1exercises }),
-    'panel-mor-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-mor-02', exercises: p2exercises })
+    'panel-mor-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-mor-02', exercises: p2exercises }),
+    'panel-mor-3': () => new FlashcardExercise({ rootId: 'ex-flashcards-mor-03', cards: p3cards }),
+    'panel-mor-4': () => new FlashcardExercise({ rootId: 'ex-flashcards-mor-04', cards: p4cards })
 };
 
 initPanelManager({ initializers, enableAccessControl: true });
