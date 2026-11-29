@@ -24,7 +24,7 @@
             const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             const { data: { session } } = await client.auth.getSession();
             if (!session) {
-                window.location.href = '/login.html?redirect=livello_di_base/descrizione/participi/morozhenoe-ili-morozhennoe';
+                window.location.href = '/login.html?redirect=livello_di_base/azione/participi/morozhenoe-ili-morozhennoe';
             } else {
                 document.documentElement.style.visibility = '';
             }
@@ -222,7 +222,7 @@
     </section>
 
     <footer class="level-footer">
-        <a href="/livello_di_base/descrizione/participi/" class="back-link">← Torna a Причастия</a>
+        <a href="/livello_di_base/azione/participi/" class="back-link">← Torna a Причастия</a>
     </footer>
 
     <script type="module" src="./exercises.js"></script>

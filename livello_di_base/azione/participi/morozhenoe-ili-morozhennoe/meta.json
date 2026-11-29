@@ -1,9 +1,10 @@
 {
-  "id": "b1-descrizione-participi-morozhenoe-ili-morozhennoe",
-  "url": "/livello_di_base/descrizione/participi/morozhenoe-ili-morozhennoe/",
+  "id": "b1-azione-participi-morozhenoe-ili-morozhennoe",
+  "url": "/livello_di_base/azione/participi/morozhenoe-ili-morozhennoe/",
   "level": "b1",
   "doc_type": "exercise",
   "cluster": [
+    "azione",
     "descrizione"
   ],
   "grammatica": [
@@ -13,6 +14,6 @@
   "lessico": [],
   "title_ru": "МОРОЖЕНОЕ ИЛИ МОРОЖЕННОЕ?",
   "title_it": "Aggettivo o participio: una «н» o due",
-  "source_doc": "b1-descrizione-participi",
+  "source_doc": "b1-azione-participi",
   "focus": "morozhenoe-ili-morozhennoe"
 }

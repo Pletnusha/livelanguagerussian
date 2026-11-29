@@ -1,9 +1,10 @@
 {
-  "id": "b1-descrizione-participi",
-  "url": "/livello_di_base/descrizione/participi/",
+  "id": "b1-azione-participi",
+  "url": "/livello_di_base/azione/participi/",
   "level": "b1",
   "doc_type": "hub",
   "cluster": [
+    "azione",
     "descrizione"
   ],
   "grammatica": [

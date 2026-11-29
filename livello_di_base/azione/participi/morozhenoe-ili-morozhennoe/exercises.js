@@ -2,7 +2,7 @@ import DragDropExercise from '/assets/js/engines/DragDropExercise.js';
 import FlashcardExercise from '/assets/js/engines/FlashcardExercise.js';
 import { initPanelManager } from '/assets/js/panel-manager.js';
 
-// Pagina «Мороженое или мороженное?» (Livello di base · Descrizione · Причастия), collegata all'articolo «Холодильник по-русски» (29.11.2026)
+// Pagina «Мороженое или мороженное?» (Livello di base · Azione + Descrizione · Причастия), collegata all'articolo «Холодильник по-русски» (29.11.2026)
 // e alla guida LLR_B1_morozhenoe_guida.pdf. Alternativa: aggettivo verbale «н» (какой? НСВ, senza prefisso, senza parole dipendenti)
 // ↔ participio «нн» (что сделали? prefisso/СВ oppure parole dipendenti).
 // Decisioni PM 29.11.2026: niente eccezioni (невиданный…), niente forme brevi; frasi composte su modello Gramota.ru e articoli del blog
