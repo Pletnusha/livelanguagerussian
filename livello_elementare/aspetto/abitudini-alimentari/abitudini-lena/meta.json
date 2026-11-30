@@ -1,0 +1,20 @@
+{
+  "id": "b1-azione-abitudini-alimentari-abitudini-lena",
+  "url": "/livello_elementare/aspetto/abitudini-alimentari/abitudini-lena/",
+  "level": "b1",
+  "doc_type": "exercise",
+  "cluster": [
+    "azione"
+  ],
+  "grammatica": [
+    "aspetto/perfettivo-vs-imperfettivo"
+  ],
+  "complementi": [],
+  "lessico": [
+    "cibo"
+  ],
+  "title_ru": "ЛЕНА — ПРИВЫЧКИ В ЕДЕ",
+  "title_it": "Le abitudini alimentari di Лена",
+  "source_doc": "b1-azione-abitudini-alimentari",
+  "focus": "abitudini-lena"
+}

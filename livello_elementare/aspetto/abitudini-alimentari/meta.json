@@ -1,0 +1,18 @@
+{
+  "id": "b1-azione-abitudini-alimentari",
+  "url": "/livello_elementare/aspetto/abitudini-alimentari/",
+  "level": "b1",
+  "doc_type": "hub",
+  "cluster": [
+    "azione"
+  ],
+  "grammatica": [
+    "aspetto/perfettivo-vs-imperfettivo"
+  ],
+  "complementi": [],
+  "lessico": [
+    "cibo"
+  ],
+  "title_ru": "ПРИВЫЧКИ В ЕДЕ",
+  "title_it": "Le abitudini alimentari della Банда: imperfettivo per l'abitudine"
+}
