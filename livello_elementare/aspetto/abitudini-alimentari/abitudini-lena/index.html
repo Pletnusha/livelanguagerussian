@@ -40,6 +40,135 @@
     <main class="exercises-section">
 
         <!-- ============================================================ -->
+        <!-- Panel 1 (public) - Drag & Drop -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-len-1">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">ДЕНЬ ЛЕНЫ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-len-1" data-access="public" hidden>
+            <div id="ex-dragdrop-len-01" class="universal-dd">
+                <div id="ex-dragdrop-len-01-container"></div>
+                <div id="ex-dragdrop-len-01-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 2 (student) - Drag & Drop -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-len-2">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">ЧТО И ГДЕ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-len-2" data-access="student" hidden>
+            <div id="ex-dragdrop-len-02" class="universal-dd">
+                <div id="ex-dragdrop-len-02-container"></div>
+                <div id="ex-dragdrop-len-02-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 3 (paid) - Drag & Drop -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-len-3">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">ОБЫЧНЫЙ ДЕНЬ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-len-3" data-access="paid" hidden>
+            <div id="ex-dragdrop-len-03" class="universal-dd">
+                <div id="ex-dragdrop-len-03-container"></div>
+                <div id="ex-dragdrop-len-03-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 4 (public) - Flashcard -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-len-4">
+            <span class="exercise-type">Flashcard</span>
+            <h3 class="exercise-title">ГДЕ? ЧТО? КОМУ?</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-len-4" data-access="public" hidden>
+            <section id="ex-flashcards-len-04">
+                <div class="fca01-header">
+                    <h2>ГДЕ? ЧТО? КОМУ?</h2>
+                    <p>Scegliere modalità</p>
+                </div>
+                <div class="fca01-mode-buttons">
+                    <button class="fca01-mode-btn active" data-mode="study">ESPLORARE</button>
+                    <button class="fca01-mode-btn" data-mode="quiz">QUIZ</button>
+                    <button class="fca01-mode-btn" data-mode="match">MATCH</button>
+                </div>
+                <div id="ex-flashcards-len-04-section-study" class="fca01-section visible">
+                    <div id="ex-flashcards-len-04-learning-area-study"></div>
+                    <div class="fca01-nav">
+                        <button id="ex-flashcards-len-04-prev-btn" class="fca01-btn-nav">← INDIETRO</button>
+                        <span id="ex-flashcards-len-04-counter" class="fca01-counter">1 / 10</span>
+                        <button id="ex-flashcards-len-04-next-btn" class="btn btn-primary">AVANTI →</button>
+                    </div>
+                </div>
+                <div id="ex-flashcards-len-04-section-quiz" class="fca01-section">
+                    <div id="ex-flashcards-len-04-learning-area-quiz"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-len-04-start-quiz-btn" class="btn btn-primary hidden">Nuova domanda</button>
+                    </div>
+                </div>
+                <div id="ex-flashcards-len-04-section-match" class="fca01-section">
+                    <div id="ex-flashcards-len-04-learning-area-match"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-len-04-reset-match-btn" class="btn btn-secondary">Ricomincia</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 5 (student) - Flashcard -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-len-5">
+            <span class="exercise-type">Flashcard</span>
+            <h3 class="exercise-title">ВСЕГДА ИЛИ ХОЧЕТ?</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-len-5" data-access="student" hidden>
+            <section id="ex-flashcards-len-05">
+                <div class="fca01-header">
+                    <h2>ВСЕГДА ИЛИ ХОЧЕТ?</h2>
+                    <p>Scegliere modalità</p>
+                </div>
+                <div class="fca01-mode-buttons">
+                    <button class="fca01-mode-btn active" data-mode="study">ESPLORARE</button>
+                    <button class="fca01-mode-btn" data-mode="quiz">QUIZ</button>
+                    <button class="fca01-mode-btn" data-mode="match">MATCH</button>
+                </div>
+                <div id="ex-flashcards-len-05-section-study" class="fca01-section visible">
+                    <div id="ex-flashcards-len-05-learning-area-study"></div>
+                    <div class="fca01-nav">
+                        <button id="ex-flashcards-len-05-prev-btn" class="fca01-btn-nav">← INDIETRO</button>
+                        <span id="ex-flashcards-len-05-counter" class="fca01-counter">1 / 10</span>
+                        <button id="ex-flashcards-len-05-next-btn" class="btn btn-primary">AVANTI →</button>
+                    </div>
+                </div>
+                <div id="ex-flashcards-len-05-section-quiz" class="fca01-section">
+                    <div id="ex-flashcards-len-05-learning-area-quiz"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-len-05-start-quiz-btn" class="btn btn-primary hidden">Nuova domanda</button>
+                    </div>
+                </div>
+                <div id="ex-flashcards-len-05-section-match" class="fca01-section">
+                    <div id="ex-flashcards-len-05-learning-area-match"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-len-05-reset-match-btn" class="btn btn-secondary">Ricomincia</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================ -->
         <!-- Panel gap (student) - GapText -->
         <!-- ============================================================ -->
         <article class="exercise-card" data-status="open" data-target="panel-len-gap">
@@ -51,6 +180,25 @@
             <div id="ex-gaptext-len-gap">
                 <div id="ex-gaptext-len-gap-container"></div>
             </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 7 (public) - Quiz misto (multiple choice + match + write) -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-len-9">
+            <span class="exercise-type">Quiz</span>
+            <h3 class="exercise-title">ТЕСТ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-len-9" data-access="public" hidden>
+            <section id="len-9-deck" class="universal-dd">
+                <div id="len-9-cards-container"></div>
+                <div class="fca01-nav">
+                    <button id="len-9-deck-prev" class="fca01-btn-nav" disabled>← INDIETRO</button>
+                    <span id="len-9-deck-counter" class="fca01-counter">1 / 1</span>
+                    <button id="len-9-deck-next" class="btn btn-primary">AVANTI →</button>
+                </div>
+            </section>
         </div>
 
     </main>
