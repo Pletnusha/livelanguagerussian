@@ -1,7 +1,157 @@
 {
-  "generated": "2026-11-23T17:39:46.514Z",
-  "count": 64,
+  "generated": "2026-11-30T19:43:49.494Z",
+  "count": 76,
   "pages": [
+    {
+      "id": "a1-descrizione-dativo-nuzhen-nuzhna-nuzhny",
+      "url": "/principianti/casi/dativo-il-caso-di-forze-soprannaturali/se-hai-bisogno-di-qualcosa/nuzhen-nuzhna-nuzhny/",
+      "level": "a1",
+      "doc_type": "exercise",
+      "cluster": [
+        "descrizione"
+      ],
+      "grammatica": [
+        "aggettivi/forma-breve",
+        "casi/dativo"
+      ],
+      "complementi": [],
+      "lessico": [
+        "cibo",
+        "casa",
+        "abbigliamento"
+      ],
+      "title_ru": "НУЖЕН, НУЖНА, НУЖНЫ",
+      "title_it": "Mi serve, mi servono: нет + genitivo → dativo + нужен, нужна, нужно, нужны",
+      "source_doc": "a1-descrizione-dativo-se-hai-bisogno-di-qualcosa",
+      "focus": "nuzhen-nuzhna-nuzhny",
+      "_source": "principianti\\casi\\dativo-il-caso-di-forze-soprannaturali\\se-hai-bisogno-di-qualcosa\\nuzhen-nuzhna-nuzhny\\meta.json"
+    },
+    {
+      "id": "a1-descrizione-dativo-se-hai-bisogno-di-qualcosa",
+      "url": "/principianti/casi/dativo-il-caso-di-forze-soprannaturali/se-hai-bisogno-di-qualcosa/",
+      "level": "a1",
+      "doc_type": "hub",
+      "cluster": [
+        "descrizione"
+      ],
+      "grammatica": [
+        "aggettivi/forma-breve",
+        "casi/dativo"
+      ],
+      "complementi": [],
+      "lessico": [],
+      "title_ru": "НУЖЕН, НУЖНА, НУЖНЫ",
+      "title_it": "Se hai bisogno di qualcosa: нужен, нужна, нужно, нужны + dativo",
+      "_source": "principianti\\casi\\dativo-il-caso-di-forze-soprannaturali\\se-hai-bisogno-di-qualcosa\\meta.json"
+    },
+    {
+      "id": "a1-luogo-e-tempo-genitivo-okolo-nego",
+      "url": "/principianti/casi/genitivo-il-caso-piu-triste-del-mondo/stato-in-luogo/okolo-nego/",
+      "level": "a1",
+      "doc_type": "exercise",
+      "cluster": [
+        "luogo-e-tempo"
+      ],
+      "grammatica": [],
+      "complementi": [
+        "stato-in-luogo"
+      ],
+      "lessico": [],
+      "title_ru": "ОКОЛО НЕГО, У НЕЁ",
+      "title_it": "Vicino a lui, da lei: около него, у неё (genitivo)",
+      "source_doc": "a1-luogo-e-tempo-genitivo-stato-in-luogo",
+      "focus": "okolo-nego",
+      "_source": "principianti\\casi\\genitivo-il-caso-piu-triste-del-mondo\\stato-in-luogo\\okolo-nego\\meta.json"
+    },
+    {
+      "id": "a1-luogo-e-tempo-genitivo-stato-in-luogo",
+      "url": "/principianti/casi/genitivo-il-caso-piu-triste-del-mondo/stato-in-luogo/",
+      "level": "a1",
+      "doc_type": "hub",
+      "cluster": [
+        "luogo-e-tempo"
+      ],
+      "grammatica": [],
+      "complementi": [
+        "stato-in-luogo"
+      ],
+      "lessico": [],
+      "title_ru": "ГДЕ? ОКОЛО ТЕБЯ",
+      "title_it": "Stato in luogo (genitivo) — dove? (vicino)",
+      "_source": "principianti\\casi\\genitivo-il-caso-piu-triste-del-mondo\\stato-in-luogo\\meta.json"
+    },
+    {
+      "id": "a1-luogo-e-tempo-prepositivo-il-caso-di-luogo",
+      "url": "/principianti/casi/prepositivo-il-caso-di-luogo/",
+      "level": "a1",
+      "doc_type": "hub",
+      "cluster": [
+        "luogo-e-tempo"
+      ],
+      "grammatica": [],
+      "complementi": [
+        "stato-in-luogo"
+      ],
+      "lessico": [],
+      "title_ru": "ПРЕДЛОЖНЫЙ ПАДЕЖ",
+      "title_it": "Il caso di luogo",
+      "_source": "principianti\\casi\\prepositivo-il-caso-di-luogo\\meta.json"
+    },
+    {
+      "id": "a1-luogo-e-tempo-prepositivo-na-nyom",
+      "url": "/principianti/casi/prepositivo-il-caso-di-luogo/na-nyom/",
+      "level": "a1",
+      "doc_type": "exercise",
+      "cluster": [
+        "luogo-e-tempo"
+      ],
+      "grammatica": [],
+      "complementi": [
+        "stato-in-luogo"
+      ],
+      "lessico": [],
+      "title_ru": "НА НЁМ, НА НЕЙ",
+      "title_it": "Su di lui, su di lei: на нём, на ней (prepositivo)",
+      "source_doc": "a1-luogo-e-tempo-prepositivo-il-caso-di-luogo",
+      "focus": "na-nyom",
+      "_source": "principianti\\casi\\prepositivo-il-caso-di-luogo\\na-nyom\\meta.json"
+    },
+    {
+      "id": "a1-luogo-e-tempo-strumentale-pod-nim",
+      "url": "/principianti/casi/strumentale-il-caso-tecnico/stato-in-luogo/pod-nim/",
+      "level": "a1",
+      "doc_type": "exercise",
+      "cluster": [
+        "luogo-e-tempo"
+      ],
+      "grammatica": [],
+      "complementi": [
+        "stato-in-luogo"
+      ],
+      "lessico": [],
+      "title_ru": "ПОД НИМ, ЗА НЕЙ",
+      "title_it": "Sotto di lui, dietro di lei: под ним, за ней (strumentale)",
+      "source_doc": "a1-luogo-e-tempo-strumentale-stato-in-luogo",
+      "focus": "pod-nim",
+      "_source": "principianti\\casi\\strumentale-il-caso-tecnico\\stato-in-luogo\\pod-nim\\meta.json"
+    },
+    {
+      "id": "a1-luogo-e-tempo-strumentale-stato-in-luogo",
+      "url": "/principianti/casi/strumentale-il-caso-tecnico/stato-in-luogo/",
+      "level": "a1",
+      "doc_type": "hub",
+      "cluster": [
+        "luogo-e-tempo"
+      ],
+      "grammatica": [],
+      "complementi": [
+        "stato-in-luogo"
+      ],
+      "lessico": [],
+      "title_ru": "ГДЕ? ЗА / ПЕРЕД",
+      "title_it": "Stato in luogo (strumentale) — dietro/davanti",
+      "_source": "principianti\\casi\\strumentale-il-caso-tecnico\\stato-in-luogo\\meta.json"
+    },
     {
       "id": "a2-descrizione-genitivo-plurale-femminile-a-ya",
       "url": "/principianti/casi/genitivo-il-caso-piu-triste-del-mondo/genitivo-plurale-mnogo-malo/forme-genitivo-plurale/femminile-a-ya/",
@@ -246,6 +396,46 @@
       "_source": "principianti\\casi\\genitivo-il-caso-piu-triste-del-mondo\\genitivo-plurale-mnogo-malo\\forme-genitivo-plurale\\suffisso-ok\\meta.json"
     },
     {
+      "id": "b1-azione-abitudini-alimentari",
+      "url": "/livello_elementare/aspetto/abitudini-alimentari/",
+      "level": "b1",
+      "doc_type": "hub",
+      "cluster": [
+        "azione"
+      ],
+      "grammatica": [
+        "aspetto/perfettivo-vs-imperfettivo"
+      ],
+      "complementi": [],
+      "lessico": [
+        "cibo"
+      ],
+      "title_ru": "ПРИВЫЧКИ В ЕДЕ",
+      "title_it": "Le abitudini alimentari della Банда: imperfettivo per l'abitudine",
+      "_source": "livello_elementare\\aspetto\\abitudini-alimentari\\meta.json"
+    },
+    {
+      "id": "b1-azione-abitudini-alimentari-abitudini-lena",
+      "url": "/livello_elementare/aspetto/abitudini-alimentari/abitudini-lena/",
+      "level": "b1",
+      "doc_type": "exercise",
+      "cluster": [
+        "azione"
+      ],
+      "grammatica": [
+        "aspetto/perfettivo-vs-imperfettivo"
+      ],
+      "complementi": [],
+      "lessico": [
+        "cibo"
+      ],
+      "title_ru": "ЛЕНА — ПРИВЫЧКИ В ЕДЕ",
+      "title_it": "Le abitudini alimentari di Лена",
+      "source_doc": "b1-azione-abitudini-alimentari",
+      "focus": "abitudini-lena",
+      "_source": "livello_elementare\\aspetto\\abitudini-alimentari\\abitudini-lena\\meta.json"
+    },
+    {
       "id": "b1-azione-nuzhno-ili-obychno",
       "url": "/livello_elementare/azione/nuzhno-ili-obychno/",
       "level": "b1",
@@ -378,6 +568,44 @@
       "source_doc": "b1-azione-nuzhno-ili-obychno",
       "focus": "v-universitete",
       "_source": "livello_elementare\\azione\\nuzhno-ili-obychno\\v-universitete\\meta.json"
+    },
+    {
+      "id": "b1-azione-participi",
+      "url": "/livello_di_base/azione/participi/",
+      "level": "b1",
+      "doc_type": "hub",
+      "cluster": [
+        "azione",
+        "descrizione"
+      ],
+      "grammatica": [
+        "participi"
+      ],
+      "complementi": [],
+      "lessico": [],
+      "title_ru": "ПРИЧАСТИЯ",
+      "title_it": "Participi e aggettivi verbali",
+      "_source": "livello_di_base\\azione\\participi\\meta.json"
+    },
+    {
+      "id": "b1-azione-participi-n-ili-nn",
+      "url": "/livello_di_base/azione/participi/n-ili-nn/",
+      "level": "b1",
+      "doc_type": "exercise",
+      "cluster": [
+        "azione",
+        "descrizione"
+      ],
+      "grammatica": [
+        "participi"
+      ],
+      "complementi": [],
+      "lessico": [],
+      "title_ru": "ОТГЛАГОЛЬНОЕ ПРИЛАГАТЕЛЬНОЕ И ПРИЧАСТИЕ",
+      "title_it": "Aggettivo verbale e participio passato passivo",
+      "source_doc": "b1-azione-participi",
+      "focus": "n-ili-nn",
+      "_source": "livello_di_base\\azione\\participi\\n-ili-nn\\meta.json"
     },
     {
       "id": "b1-azione-si-puo-bisogna-non-si-puo",
