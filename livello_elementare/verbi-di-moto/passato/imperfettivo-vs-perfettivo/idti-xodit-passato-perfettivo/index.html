@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПОШЁЛ / СХОДИЛ — PASSATO - LIVE LANGUAGE_RUSSIAN</title>
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/access-control.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        document.documentElement.style.visibility = 'hidden';
+        (async () => {
+            const SUPABASE_URL = 'https://itjjgblqdpopzoxqeufd.supabase.co';
+            const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml0ampnYmxxZHBvcHpveHFldWZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA2MTY5OTUsImV4cCI6MjA4NjE5Mjk5NX0.hIcwr45dq4ApcAWH6dP_ZyE9UA7XXQ2jvuEAD1YR5Mc';
+            await new Promise((res, rej) => {
+                const s = document.createElement('script');
+                s.src = 'https://unpkg.com/@supabase/supabase-js@2.46.1/dist/umd/supabase.js';
+                s.onload = res; s.onerror = rej;
+                document.head.appendChild(s);
+            });
+            const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            const { data: { session } } = await client.auth.getSession();
+            if (!session) {
+                window.location.href = '/login.html?redirect=livello_elementare/verbi-di-moto/passato/imperfettivo-vs-perfettivo/idti-xodit-passato-perfettivo';
+            } else {
+                document.documentElement.style.visibility = '';
+            }
+        })();
+    </script>
+</head>
+<body class="page-idti-xodit-passato-perfettivo">
+
+    <section class="argomento-header">
+        <h1 class="argomento-title">ПОШЁЛ / СХОДИЛ — PASSATO</h1>
+        <p class="argomento-focus">Impara a distinguere пошёл/пошла (è partito, non è ancora tornato) da сходил/сходила (andata e ritorno, missione compiuta)</p>
+    </section>
+
+    <main class="exercises-section">
+
+        <!-- ============================================================ -->
+        <!-- Panel 1 — DragDrop · public · Coniugazione ПОЙТИ passato -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-past-ps-01">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">ПОШЁЛ / ПОШЛА</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-past-ps-01" data-access="public" hidden>
+            <div id="ex-dragdrop-past-ps-01" class="universal-dd">
+                <div id="ex-dragdrop-past-ps-01-container"></div>
+                <div id="ex-dragdrop-past-ps-01-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 2 — DragDrop · student · Coniugazione СХОДИТЬ passato -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-past-ps-02">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">СХОДИЛ / СХОДИЛА</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-past-ps-02" data-access="student" hidden>
+            <div id="ex-dragdrop-past-ps-02" class="universal-dd">
+                <div id="ex-dragdrop-past-ps-02-container"></div>
+                <div id="ex-dragdrop-past-ps-02-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 3 — GapText · paid · «Лена в аэропорту» -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-past-ps-03">
+            <span class="exercise-type">Testo</span>
+            <h3 class="exercise-title">Лена в аэропорту</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-past-ps-03" data-access="paid" hidden>
+            <div id="ex-gaptext-past-ps-03" class="universal-dd">
+                <div id="ex-gaptext-past-ps-03-container"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 4 — GapText · public · «Андрей и банк» (con spiegazioni) -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-past-ps-04">
+            <span class="exercise-type">Testo</span>
+            <h3 class="exercise-title">Андрей и банк</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-past-ps-04" data-access="public" hidden>
+            <div id="ex-gaptext-past-ps-04" class="universal-dd">
+                <div id="ex-gaptext-past-ps-04-container"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 5 — GapText · student · «Пятница у Кати» -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-past-ps-05">
+            <span class="exercise-type">Testo</span>
+            <h3 class="exercise-title">Пятница у Кати</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-past-ps-05" data-access="student" hidden>
+            <div id="ex-gaptext-past-ps-05" class="universal-dd">
+                <div id="ex-gaptext-past-ps-05-container"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 6 — GapText · paid · «Тимур и дрон» -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-past-ps-06">
+            <span class="exercise-type">Testo</span>
+            <h3 class="exercise-title">Тимур и дрон</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-past-ps-06" data-access="paid" hidden>
+            <div id="ex-gaptext-past-ps-06" class="universal-dd">
+                <div id="ex-gaptext-past-ps-06-container"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 7 — Quiz misto · public · frasi dai testi 3-6 -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-past-ps-07">
+            <span class="exercise-type">Quiz</span>
+            <h3 class="exercise-title">ТЕСТ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-past-ps-07" data-access="public" hidden>
+            <section id="past-ps-07-deck" class="universal-dd">
+                <div id="past-ps-07-cards-container"></div>
+                <div class="fca01-nav">
+                    <button id="past-ps-07-deck-prev" class="fca01-btn-nav" disabled>← INDIETRO</button>
+                    <span id="past-ps-07-deck-counter" class="fca01-counter">1 / 30</span>
+                    <button id="past-ps-07-deck-next" class="btn btn-primary">AVANTI →</button>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <section class="unlock-cta">
+        <a href="https://buy.stripe.com/00w6oHaiAgRLdfsbKB3ZK0c" class="unlock-cta-btn" target="_blank" rel="noopener noreferrer">Sblocca tutti gli esercizi</a>
+    </section>
+
+    <footer class="level-footer">
+        <a href="/livello_elementare/verbi-di-moto/passato/" class="back-link">← TORNA AI VERBI DI MOTO AL PASSATO</a>
+    </footer>
+
+    <script type="module" src="exercises.js"></script>
+
+</body>
+</html>
