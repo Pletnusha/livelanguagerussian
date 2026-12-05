@@ -6,21 +6,25 @@ import { initPanelManager } from '/assets/js/panel-manager.js';
 // «МОЖНО» (Elementare · Aspetto · Нужно · можно · нельзя) — piano approvato PM 01.12.2026.
 // Можно + perfettivo: possibilità / permesso per una volta (увидеть картину, задать вопрос).
 // Можно + imperfettivo: regola per tutti / processo (долго ходить, каждое воскресенье приходить).
-// In ogni pannello СВ e НСВ si alternano (circa 5 + 5); la scelta è data dal contesto russo.
-// Pannelli: 1–3 DragDrop (public / student / paid), 4–5 Flashcard (public / student), 6 test (public).
+// Ordine per regole (PM 05.12.2026): pannello 1 solo СВ, pannello 2 solo НСВ, pannello 3 e flashcard mescolati.
+// Pannelli: 1–3 DragDrop (public / student / paid), 4–9 Flashcard (public / student / paid / public / student / paid), 10 test (public).
 // I pannelli vengono riempiti uno alla volta, dopo il «да» della PM.
 // ============================================================
 
-// PANEL 1 — DragDrop · public · «В МУЗЕЕ»
-// PANEL 2 — DragDrop · student · «ПРАВИЛА ГОСТИНИЦЫ»
-// PANEL 3 — DragDrop · paid · «ПРАВИЛА В ОФИСЕ»
+// PANEL 1 — DragDrop · public · «МОЖНО + СВ: ОДИН РАЗ»
+// PANEL 2 — DragDrop · student · «МОЖНО + НСВ: ПРАВИЛО»
+// PANEL 3 — DragDrop · paid · «СВ ИЛИ НСВ?»
 // PANEL 4 — Flashcard · public · «НА ЭКЗАМЕНЕ»
 // PANEL 5 — Flashcard · student · «ДОМА У ЕЁ РОДИТЕЛЕЙ»
-// PANEL 6 — Test · public · 10 scelta multipla + 10 abbinamento + 10 da scrivere
+// PANEL 6 — Flashcard · paid · «В ОФИСЕ»
+// PANEL 7 — Flashcard · public · «В УНИВЕРСИТЕТЕ»
+// PANEL 8 — Flashcard · student · «В БИБЛИОТЕКЕ»
+// PANEL 9 — Flashcard · paid · «В РЕСТОРАНЕ»
+// PANEL 10 — Test · public · 10 scelta multipla + 10 abbinamento + 10 da scrivere
 
 // ============================================================
 // PANEL 1 — DragDrop · public
-// «В МУЗЕЕ»: coppie СВ / НСВ nella stessa situazione. Approvato PM 01.12.2026.
+// «МОЖНО + СВ: ОДИН РАЗ»: solo perfettivo — una volta, un risultato, una richiesta. Regruppato su richiesta PM 05.12.2026.
 // ============================================================
 const p1exercises = [
     {
@@ -32,31 +36,10 @@ const p1exercises = [
     },
     {
         instruction: "Trascina la forma giusta.",
-        text: "Галерея огромная: по&nbsp;залам можно долго {{1}}.",
-        words: ["ходит", "ходить", "сходить"],
-        correctAnswers: { 1: "ходить" },
-        explanation: "«Долго» = processo → imperfettivo: можно долго ходить."
-    },
-    {
-        instruction: "Trascina la forma giusta.",
         text: "В&nbsp;зале 25 можно {{1}} «Утро в&nbsp;сосновом лесу» Шишкина.",
         words: ["видеть", "увидеть", "увидит"],
         correctAnswers: { 1: "увидеть" },
         explanation: "Un quadro preciso, un risultato → perfettivo: можно увидеть."
-    },
-    {
-        instruction: "Trascina la forma giusta.",
-        text: "Детали этой картины можно часами {{1}}.",
-        words: ["рассмотреть", "рассматривает", "рассматривать"],
-        correctAnswers: { 1: "рассматривать" },
-        explanation: "«Часами» = processo lungo → imperfettivo: можно рассматривать."
-    },
-    {
-        instruction: "Trascina la forma giusta.",
-        text: "В&nbsp;залах можно {{1}}, но&nbsp;только без&nbsp;вспышки.",
-        words: ["фотографировать", "сфотографировать", "фотографирует"],
-        correctAnswers: { 1: "фотографировать" },
-        explanation: "Una regola per tutti → imperfettivo: можно фотографировать."
     },
     {
         instruction: "Trascina la forma giusta.",
@@ -67,13 +50,6 @@ const p1exercises = [
     },
     {
         instruction: "Trascina la forma giusta.",
-        text: "Гиду можно {{1}} вопросы всю экскурсию.",
-        words: ["задавать", "задаёт", "задать"],
-        correctAnswers: { 1: "задавать" },
-        explanation: "«Всю экскурсию» = processo, più volte → imperfettivo: можно задавать."
-    },
-    {
-        instruction: "Trascina la forma giusta.",
         text: "Простите, можно {{1}} вопрос? — Да, пожалуйста.",
         words: ["задаст", "задавать", "задать"],
         correctAnswers: { 1: "задать" },
@@ -81,36 +57,82 @@ const p1exercises = [
     },
     {
         instruction: "Trascina la forma giusta.",
-        text: "Студентам можно {{1}} в&nbsp;галерею бесплатно каждое воскресенье.",
-        words: ["прийти", "приходят", "приходить"],
-        correctAnswers: { 1: "приходить" },
-        explanation: "«Каждое воскресенье» = regola, ripetizione → imperfettivo: можно приходить."
+        text: "Можно мне {{1}} сигарету на&nbsp;балконе?",
+        words: ["выкурить", "курить", "выкурит"],
+        correctAnswers: { 1: "выкурить" },
+        explanation: "Chiedo il permesso per una sigaretta, una volta → perfettivo: можно выкурить."
     },
     {
         instruction: "Trascina la forma giusta.",
-        text: "В&nbsp;это воскресенье вход бесплатный для&nbsp;всех, можно {{1}} всей семьёй.",
-        words: ["приходить", "прийти", "придут"],
-        correctAnswers: { 1: "прийти" },
-        explanation: "«В это воскресенье» = una volta → perfettivo: можно прийти."
+        text: "Мы только приехали и&nbsp;очень устали. Можно {{1}} час до&nbsp;ужина?",
+        words: ["поспать", "спать", "поспит"],
+        correctAnswers: { 1: "поспать" },
+        explanation: "Un'ora sola, adesso → perfettivo: можно поспать."
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "У&nbsp;меня разрядился телефон. Можно {{1}} вашим?",
+        words: ["воспользоваться", "пользоваться", "воспользуется"],
+        correctAnswers: { 1: "воспользоваться" },
+        explanation: "Chiedo il telefono per una volta → perfettivo: можно воспользоваться."
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Завтра у&nbsp;нас ранний поезд. Можно {{1}} завтрак в&nbsp;номер на&nbsp;6:00?",
+        words: ["заказать", "закажет", "заказывать"],
+        correctAnswers: { 1: "заказать" },
+        explanation: "Una colazione precisa, domani alle 6:00 → perfettivo: можно заказать."
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Можно {{1}} у&nbsp;вас эту папку?",
+        words: ["оставлять", "оставить", "оставит"],
+        correctAnswers: { 1: "оставить" },
+        explanation: "Chiedo il permesso per una volta → perfettivo: можно оставить."
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Здесь так жарко! Можно {{1}} окно?",
+        words: ["откроет", "открывать", "открыть"],
+        correctAnswers: { 1: "открыть" },
+        explanation: "Una richiesta per adesso, un'azione sola → perfettivo: можно открыть."
     }
 ];
 
 // ============================================================
 // PANEL 2 — DragDrop · student
-// «ПРАВИЛА ГОСТИНИЦЫ»: coppie СВ / НСВ nella stessa situazione, senza spiegazioni. Approvato PM 01.12.2026.
+// «МОЖНО + НСВ: ПРАВИЛО»: solo imperfettivo — regola, processo, ripetizione. Senza spiegazioni.
 // ============================================================
 const p2exercises = [
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Галерея огромная: по&nbsp;залам можно долго {{1}}.",
+        words: ["ходит", "ходить", "сходить"],
+        correctAnswers: { 1: "ходить" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Детали этой картины можно часами {{1}}.",
+        words: ["рассмотреть", "рассматривает", "рассматривать"],
+        correctAnswers: { 1: "рассматривать" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "В&nbsp;залах можно {{1}}, но&nbsp;только без&nbsp;вспышки.",
+        words: ["фотографировать", "сфотографировать", "фотографирует"],
+        correctAnswers: { 1: "фотографировать" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Гиду можно {{1}} вопросы всю экскурсию.",
+        words: ["задавать", "задаёт", "задать"],
+        correctAnswers: { 1: "задавать" }
+    },
     {
         instruction: "Trascina la forma giusta.",
         text: "В&nbsp;нашей гостинице на&nbsp;балконе можно {{1}}.",
         words: ["выкурить", "курить", "курит"],
         correctAnswers: { 1: "курить" }
-    },
-    {
-        instruction: "Trascina la forma giusta.",
-        text: "Можно мне {{1}} сигарету на&nbsp;балконе?",
-        words: ["выкурить", "курить", "выкурит"],
-        correctAnswers: { 1: "выкурить" }
     },
     {
         instruction: "Trascina la forma giusta.",
@@ -120,21 +142,9 @@ const p2exercises = [
     },
     {
         instruction: "Trascina la forma giusta.",
-        text: "Мы только приехали и&nbsp;очень устали. Можно {{1}} час до&nbsp;ужина?",
-        words: ["поспать", "спать", "поспит"],
-        correctAnswers: { 1: "поспать" }
-    },
-    {
-        instruction: "Trascina la forma giusta.",
         text: "Бассейном можно {{1}} весь день, с&nbsp;8:00 до&nbsp;22:00.",
         words: ["воспользоваться", "пользоваться", "пользуется"],
         correctAnswers: { 1: "пользоваться" }
-    },
-    {
-        instruction: "Trascina la forma giusta.",
-        text: "У&nbsp;меня разрядился телефон. Можно {{1}} вашим?",
-        words: ["воспользоваться", "пользоваться", "воспользуется"],
-        correctAnswers: { 1: "воспользоваться" }
     },
     {
         instruction: "Trascina la forma giusta.",
@@ -144,9 +154,34 @@ const p2exercises = [
     },
     {
         instruction: "Trascina la forma giusta.",
-        text: "Завтра у&nbsp;нас ранний поезд. Можно {{1}} завтрак в&nbsp;номер на&nbsp;6:00?",
-        words: ["заказать", "закажет", "заказывать"],
-        correctAnswers: { 1: "заказать" }
+        text: "Машину можно {{1}} на&nbsp;парковке у&nbsp;офиса каждый день.",
+        words: ["оставлять", "оставить", "оставляет"],
+        correctAnswers: { 1: "оставлять" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "У&nbsp;нас кофе бесплатный, его можно {{1}} сколько захочешь.",
+        words: ["пить", "выпить", "пьёт"],
+        correctAnswers: { 1: "пить" }
+    }
+];
+
+// ============================================================
+// PANEL 3 — DragDrop · paid
+// «СВ ИЛИ НСВ?»: coppie mescolate, la scelta dipende dal contesto. Senza spiegazioni.
+// ============================================================
+const p3exercises = [
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Студентам можно {{1}} в&nbsp;галерею бесплатно каждое воскресенье.",
+        words: ["прийти", "приходят", "приходить"],
+        correctAnswers: { 1: "приходить" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "В&nbsp;это воскресенье вход бесплатный для&nbsp;всех, можно {{1}} всей семьёй.",
+        words: ["приходить", "прийти", "придут"],
+        correctAnswers: { 1: "прийти" }
     },
     {
         instruction: "Trascina la forma giusta.",
@@ -159,25 +194,6 @@ const p2exercises = [
         text: "Я&nbsp;забыл полотенце в&nbsp;номере. Можно {{1}} ещё одно?",
         words: ["брать", "взять", "возьмёт"],
         correctAnswers: { 1: "взять" }
-    }
-];
-
-// ============================================================
-// PANEL 3 — DragDrop · paid
-// «ПРАВИЛА В ОФИСЕ»: regola (НСВ) / permesso per una volta (СВ), senza spiegazioni. Approvato PM 01.12.2026.
-// ============================================================
-const p3exercises = [
-    {
-        instruction: "Trascina la forma giusta.",
-        text: "Машину можно {{1}} на&nbsp;парковке у&nbsp;офиса каждый день.",
-        words: ["оставлять", "оставить", "оставляет"],
-        correctAnswers: { 1: "оставлять" }
-    },
-    {
-        instruction: "Trascina la forma giusta.",
-        text: "Можно {{1}} у&nbsp;вас эту папку?",
-        words: ["оставлять", "оставить", "оставит"],
-        correctAnswers: { 1: "оставить" }
     },
     {
         instruction: "Trascina la forma giusta.",
@@ -202,18 +218,6 @@ const p3exercises = [
         text: "У&nbsp;сына сегодня концерт. Можно мне {{1}} пораньше?",
         words: ["уходить", "уйти", "уйдёт"],
         correctAnswers: { 1: "уйти" }
-    },
-    {
-        instruction: "Trascina la forma giusta.",
-        text: "У&nbsp;нас кофе бесплатный, его можно {{1}} сколько захочешь.",
-        words: ["пить", "выпить", "пьёт"],
-        correctAnswers: { 1: "пить" }
-    },
-    {
-        instruction: "Trascina la forma giusta.",
-        text: "Здесь так жарко! Можно {{1}} окно?",
-        words: ["откроет", "открывать", "открыть"],
-        correctAnswers: { 1: "открыть" }
     },
     {
         instruction: "Trascina la forma giusta.",
@@ -264,19 +268,19 @@ const p5cards = [
 ];
 
 // ============================================================
-// PANEL 9 — Quiz misto (multiple choice + match + write) · public — ripasso di tutto
+// PANEL 10 — Quiz misto (multiple choice + match + write) · public — ripasso di tutto
 // 0-(MC_END-1):          multiple choice
 // MC_END-(MATCH_END-1):  match game
 // MATCH_END onwards:     text input
 // ============================================================
-function initPanelMozh9() {
-    const panel = document.getElementById('panel-mozh-9');
+function initPanelMozh10() {
+    const panel = document.getElementById('panel-mozh-10');
     if (!panel) return;
 
-    const container = panel.querySelector('#mozh-9-cards-container');
-    const prevBtn   = panel.querySelector('#mozh-9-deck-prev');
-    const nextBtn   = panel.querySelector('#mozh-9-deck-next');
-    const counterEl = panel.querySelector('#mozh-9-deck-counter');
+    const container = panel.querySelector('#mozh-10-cards-container');
+    const prevBtn   = panel.querySelector('#mozh-10-deck-prev');
+    const nextBtn   = panel.querySelector('#mozh-10-deck-next');
+    const counterEl = panel.querySelector('#mozh-10-deck-counter');
 
     let currentCard = 0;
 
@@ -347,7 +351,7 @@ function initPanelMozh9() {
 
         for (let i = 0; i < TOTAL_CARDS; i++) {
             const card = document.createElement('div');
-            card.className = 'fca01-card-container mozh-9-card';
+            card.className = 'fca01-card-container mozh-10-card';
             card.dataset.index = i;
             if (i === 0) card.classList.add('visible');
             card.hidden = (i !== 0);
@@ -489,7 +493,7 @@ function initPanelMozh9() {
     }
 
     function attachHandlers() {
-        container.querySelectorAll('.mozh-9-card').forEach(card => {
+        container.querySelectorAll('.mozh-10-card').forEach(card => {
             const cardIndex = parseInt(card.dataset.index, 10);
             if (cardIndex >= MC_END) return;
 
@@ -550,7 +554,7 @@ function initPanelMozh9() {
 
         container.querySelectorAll('.quiz-check-btn').forEach(btn => {
             btn.addEventListener('click', function() {
-                const card    = this.closest('.mozh-9-card');
+                const card    = this.closest('.mozh-10-card');
                 const idx     = parseInt(card.dataset.index) - MATCH_END;
                 const item    = quizData[idx];
                 const input   = card.querySelector('.quiz-input');
@@ -585,7 +589,7 @@ function initPanelMozh9() {
 
     function showCard(idx) {
         currentCard = idx;
-        container.querySelectorAll('.mozh-9-card').forEach((c, i) => {
+        container.querySelectorAll('.mozh-10-card').forEach((c, i) => {
             c.classList.toggle('visible', i === idx);
             c.hidden = (i !== idx);
         });
@@ -602,6 +606,74 @@ function initPanelMozh9() {
 }
 
 // ============================================================
+// PANEL 6 — Flashcard · paid
+// «В ОФИСЕ»: fronte = inizio della frase con можно, retro = infinito + seguito. СВ e НСВ mescolati (5 + 5), senza spiegazioni. Approvato PM 06.12.2026.
+// ============================================================
+const p6cards = [
+    { front: "Переговорные у нас можно", back: "бронировать каждый день с 9 до 18", distractors: ["забронировать каждый день с 9 до 18", "бронирует каждый день с 9 до 18"] },
+    { front: "У меня встреча с клиентом. Можно", back: "забронировать переговорную на три часа?", distractors: ["бронировать переговорную на три часа?", "забронирует переговорную на три часа?"] },
+    { front: "Документы можно", back: "распечатывать на принтере в коридоре в любое время", distractors: ["распечатать на принтере в коридоре в любое время", "распечатывает на принтере в коридоре в любое время"] },
+    { front: "Мой принтер сломался. Можно", back: "распечатать у вас договор?", distractors: ["распечатывать у вас договор?", "распечатает у вас договор?"] },
+    { front: "Я сегодня не успеваю. Можно", back: "перенести нашу встречу на завтра?", distractors: ["переносить нашу встречу на завтра?", "перенесёт нашу встречу на завтра?"] },
+    { front: "По пятницам на работу можно", back: "ходить в джинсах", distractors: ["сходить в джинсах", "ходит в джинсах"] },
+    { front: "Коллега, можно", back: "посмотреть ваш отчёт до совещания?", distractors: ["смотреть ваш отчёт до совещания?", "посмотрит ваш отчёт до совещания?"] },
+    { front: "Отчёт можно", back: "сдавать каждый понедельник до 12:00", distractors: ["сдать каждый понедельник до 12:00", "сдаёт каждый понедельник до 12:00"] },
+    { front: "Я закончил отчёт. Можно", back: "отправить его вам на почту?", distractors: ["отправлять его вам на почту?", "отправит его вам на почту?"] },
+    { front: "Кондиционер можно", back: "включать только летом", distractors: ["включить только летом", "включает только летом"] }
+];
+
+// ============================================================
+// PANEL 7 — Flashcard · public
+// «В УНИВЕРСИТЕТЕ»: fronte = inizio della frase con можно, retro = infinito + seguito. СВ e НСВ mescolati (5 + 5), con spiegazioni. Approvato PM 06.12.2026.
+// ============================================================
+const p7cards = [
+    { front: "Лекции у нас можно", back: "посещать свободно, без записи", distractors: ["посетить свободно, без записи", "посещает свободно, без записи"], explanation: "Regola per tutti → imperfettivo: можно посещать." },
+    { front: "Ты пропустил лекцию? Её можно", back: "послушать по интернету", distractors: ["слушать по интернету", "послушает по интернету"], explanation: "Una lezione precisa, una volta → perfettivo: можно послушать." },
+    { front: "Все лекции курса можно", back: "слушать онлайн весь семестр", distractors: ["послушать онлайн весь семестр", "слушает онлайн весь семестр"], explanation: "«Весь семестр» = processo → imperfettivo: можно слушать." },
+    { front: "Я болел неделю. Можно", back: "взять у тебя конспект лекций?", distractors: ["брать у тебя конспект лекций?", "возьмёт у тебя конспект лекций?"], explanation: "Chiedo un favore per una volta → perfettivo: можно взять." },
+    { front: "Конспекты можно", back: "скачивать с сайта после каждой лекции", distractors: ["скачать с сайта после каждой лекции", "скачивает с сайта после каждой лекции"], explanation: "«После каждой лекции» = ripetizione → imperfettivo: можно скачивать." },
+    { front: "В понедельник можно", back: "спросить профессора о теме доклада", distractors: ["спрашивать профессора о теме доклада", "спросит профессора о теме доклада"], explanation: "Una domanda, una volta → perfettivo: можно спросить." },
+    { front: "Экзамен можно", back: "сдавать три раза: в июне, в сентябре и в январе", distractors: ["сдать три раза: в июне, в сентябре и в январе", "сдаёт три раза: в июне, в сентябре и в январе"], explanation: "Più tentativi, regola → imperfettivo: можно сдавать." },
+    { front: "Я заболел. Можно", back: "пересдать экзамен в сентябре?", distractors: ["пересдавать экзамен в сентябре?", "пересдаст экзамен в сентябре?"], explanation: "Chiedo il permesso per una volta → perfettivo: можно пересдать." },
+    { front: "Привет! Можно", back: "сесть рядом с тобой?", distractors: ["садиться рядом с тобой?", "сядет рядом с тобой?"], explanation: "Una richiesta per adesso → perfettivo: можно сесть." },
+    { front: "По вторникам в спортзале университета можно", back: "заниматься бесплатно", distractors: ["позаниматься бесплатно", "занимается бесплатно"], explanation: "«По вторникам» = ripetizione → imperfettivo: можно заниматься." }
+];
+
+// ============================================================
+// PANEL 8 — Flashcard · student
+// «В БИБЛИОТЕКЕ»: fronte = inizio della frase con можно, retro = infinito + seguito. СВ e НСВ mescolati (5 + 5), senza spiegazioni. Approvato PM 06.12.2026.
+// ============================================================
+const p8cards = [
+    { front: "В читальном зале можно", back: "заниматься каждый день до девяти вечера", distractors: ["позаниматься каждый день до девяти вечера", "занимается каждый день до девяти вечера"] },
+    { front: "Катю всегда можно", back: "встретить в библиотеке", distractors: ["встречать в библиотеке", "встретит в библиотеке"] },
+    { front: "Извините, можно", back: "сделать копию этой страницы?", distractors: ["делать копию этой страницы?", "сделает копию этой страницы?"] },
+    { front: "Книги можно", back: "продлевать по телефону не больше двух раз", distractors: ["продлить по телефону не больше двух раз", "продлевает по телефону не больше двух раз"] },
+    { front: "Я ещё не дочитал. Можно", back: "продлить эту книгу ещё на неделю?", distractors: ["продлевать эту книгу ещё на неделю?", "продлит эту книгу ещё на неделю?"] },
+    { front: "В тихом зале можно", back: "сидеть часами, никто не мешает", distractors: ["посидеть часами, никто не мешает", "сидит часами, никто не мешает"] },
+    { front: "Каждый понедельник можно", back: "смотреть новые книги на выставке", distractors: ["посмотреть новые книги на выставке", "смотрит новые книги на выставке"] },
+    { front: "Я не могу найти книгу. Можно", back: "попросить вас о помощи?", distractors: ["просить вас о помощи?", "попросит вас о помощи?"] },
+    { front: "У меня нет читательского билета. Можно", back: "записаться в библиотеку прямо сейчас?", distractors: ["записываться в библиотеку прямо сейчас?", "запишется в библиотеку прямо сейчас?"] },
+    { front: "По выходным детей можно", back: "приводить в детский зал", distractors: ["привести в детский зал", "приводит в детский зал"] }
+];
+
+// ============================================================
+// PANEL 9 — Flashcard · paid
+// «В РЕСТОРАНЕ»: fronte = inizio della frase con можно, retro = infinito + seguito. СВ e НСВ mescolati (5 + 5), senza spiegazioni. Approvato PM 06.12.2026.
+// ============================================================
+const p9cards = [
+    { front: "Добрый вечер! Можно", back: "посмотреть меню?", distractors: ["смотреть меню?", "посмотрит меню?"] },
+    { front: "С мая по сентябрь можно", back: "обедать на террасе", distractors: ["пообедать на террасе", "обедает на террасе"] },
+    { front: "Здесь можно", back: "разговаривать весь вечер, никто не торопит", distractors: ["поговорить весь вечер, никто не торопит", "разговаривает весь вечер, никто не торопит"] },
+    { front: "Мы у вас первый раз. Можно", back: "попробовать ваше домашнее вино?", distractors: ["пробовать ваше домашнее вино?", "попробует ваше домашнее вино?"] },
+    { front: "Хлеб у нас бесплатный, его можно", back: "есть сколько угодно", distractors: ["съесть сколько угодно", "ест сколько угодно"] },
+    { front: "Здесь очень шумно. Можно", back: "пересесть за столик у окна?", distractors: ["пересаживаться за столик у окна?", "пересядет за столик у окна?"] },
+    { front: "У нас можно", back: "завтракать весь день, хоть в шесть вечера", distractors: ["позавтракать весь день, хоть в шесть вечера", "завтракает весь день, хоть в шесть вечера"] },
+    { front: "Я не ем картошку. Можно", back: "заменить её на салат?", distractors: ["заменять её на салат?", "заменит её на салат?"] },
+    { front: "Каждый вечер после 21:00 блюда можно", back: "забирать с собой со скидкой", distractors: ["забрать с собой со скидкой", "забирает с собой со скидкой"] },
+    { front: "Мы не доели. Можно", back: "забрать это с собой?", distractors: ["забирать это с собой?", "заберёт это с собой?"] }
+];
+
+// ============================================================
 // PANEL MANAGER
 // ============================================================
 const initializers = {
@@ -610,7 +682,11 @@ const initializers = {
     'panel-mozh-3': () => new DragDropExercise({ rootId: 'ex-dragdrop-mozh-03', exercises: p3exercises }),
     'panel-mozh-4': () => new FlashcardExercise({ rootId: 'ex-flashcards-mozh-04', cards: p4cards }),
     'panel-mozh-5': () => new FlashcardExercise({ rootId: 'ex-flashcards-mozh-05', cards: p5cards }),
-    'panel-mozh-9': () => initPanelMozh9()
+    'panel-mozh-6': () => new FlashcardExercise({ rootId: 'ex-flashcards-mozh-06', cards: p6cards }),
+    'panel-mozh-7': () => new FlashcardExercise({ rootId: 'ex-flashcards-mozh-07', cards: p7cards }),
+    'panel-mozh-8': () => new FlashcardExercise({ rootId: 'ex-flashcards-mozh-08', cards: p8cards }),
+    'panel-mozh-9': () => new FlashcardExercise({ rootId: 'ex-flashcards-mozh-09', cards: p9cards }),
+    'panel-mozh-10': () => initPanelMozh10()
 };
 
 initPanelManager({ initializers, enableAccessControl: true });
