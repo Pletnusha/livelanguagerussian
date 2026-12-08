@@ -41,40 +41,132 @@
     <main class="exercises-section">
 
         <!-- ============================================================ -->
-        <!-- Panel 1 - Collegamento all'hub «Нужно или обычно» -->
+        <!-- Collegamento all'hub «Нужно или обычно» -->
         <!-- ============================================================ -->
         <a href="/livello_elementare/azione/nuzhno-ili-obychno/" class="exercise-card" style="display: block; text-decoration: none; color: inherit;">
             <h3 class="exercise-title">НУЖНО ИЛИ ОБЫЧНО</h3>
         </a>
 
         <!-- ============================================================ -->
-        <!-- Panel 2 - tipo e livello di accesso da definire (PM) -->
+        <!-- Panel 1 (public) — Drag &amp; Drop -->
         <!-- ============================================================ -->
-        <article class="exercise-card" data-status="closed" data-target="panel-nb-2">
-            <h3 class="exercise-title">НУЖНО ХОРОШО УЧИТЬСЯ</h3>
+        <article class="exercise-card" data-status="open" data-target="panel-nuzh-1">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">ОДИН ДЕНЬ С&nbsp;ЛЕНОЙ</h3>
         </article>
 
-        <div class="exercise-panel" id="panel-nb-2" data-access="public" hidden>
+        <div class="exercise-panel" id="panel-nuzh-1" data-access="public" hidden>
+            <div id="ex-dragdrop-nuzh-01" class="universal-dd">
+                <div id="ex-dragdrop-nuzh-01-container"></div>
+                <div id="ex-dragdrop-nuzh-01-completion" style="display: none;"></div>
+            </div>
         </div>
 
         <!-- ============================================================ -->
-        <!-- Panel 3 - tipo e livello di accesso da definire (PM) -->
+        <!-- Panel 2 (student) — Drag &amp; Drop -->
         <!-- ============================================================ -->
-        <article class="exercise-card" data-status="closed" data-target="panel-nb-3">
-            <h3 class="exercise-title">ЧТОБЫ ПОЛУЧИТЬ РЕЗУЛЬТАТ, НУЖНО ТРУДИТЬСЯ</h3>
+        <article class="exercise-card" data-status="open" data-target="panel-nuzh-2">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">КАК ВСЁ УСПЕТЬ?</h3>
         </article>
 
-        <div class="exercise-panel" id="panel-nb-3" data-access="public" hidden>
+        <div class="exercise-panel" id="panel-nuzh-2" data-access="student" hidden>
+            <div id="ex-dragdrop-nuzh-02" class="universal-dd">
+                <div id="ex-dragdrop-nuzh-02-container"></div>
+                <div id="ex-dragdrop-nuzh-02-completion" style="display: none;"></div>
+            </div>
         </div>
 
-        <!-- I dati dei pannelli si aggiungono dopo l'approvazione della PM -->
+        <!-- ============================================================ -->
+        <!-- Panel 3 (paid) — Drag &amp; Drop -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-nuzh-3">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">ЦЕЛАЯ НЕДЕЛЯ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-nuzh-3" data-access="paid" hidden>
+            <div id="ex-dragdrop-nuzh-03" class="universal-dd">
+                <div id="ex-dragdrop-nuzh-03-container"></div>
+                <div id="ex-dragdrop-nuzh-03-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 4 (public) — Flashcards -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-nuzh-4">
+            <span class="exercise-type">Flashcards</span>
+            <h3 class="exercise-title">ГОРЯЧАЯ ЛИНИЯ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-nuzh-4" data-access="public" hidden>
+            <section id="ex-flashcards-nuzh-04">
+                <div class="fca01-header">
+                    <h2>ГОРЯЧАЯ ЛИНИЯ</h2>
+                    <p>Scegliere modalità</p>
+                </div>
+
+                <div class="fca01-mode-buttons">
+                    <button class="fca01-mode-btn active" data-mode="study">ESPLORARE</button>
+                    <button class="fca01-mode-btn" data-mode="quiz">QUIZ</button>
+                    <button class="fca01-mode-btn" data-mode="match">MATCH</button>
+                </div>
+
+                <div id="ex-flashcards-nuzh-04-section-study" class="fca01-section visible">
+                    <div id="ex-flashcards-nuzh-04-learning-area-study"></div>
+                    <div class="fca01-nav">
+                        <button id="ex-flashcards-nuzh-04-prev-btn" class="fca01-btn-nav">← INDIETRO</button>
+                        <span id="ex-flashcards-nuzh-04-counter" class="fca01-counter">1 / 1</span>
+                        <button id="ex-flashcards-nuzh-04-next-btn" class="btn btn-primary">AVANTI →</button>
+                    </div>
+                </div>
+
+                <div id="ex-flashcards-nuzh-04-section-quiz" class="fca01-section">
+                    <div id="ex-flashcards-nuzh-04-learning-area-quiz"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-nuzh-04-start-quiz-btn" class="btn btn-primary hidden">Nuova domanda</button>
+                    </div>
+                </div>
+
+                <div id="ex-flashcards-nuzh-04-section-match" class="fca01-section">
+                    <div id="ex-flashcards-nuzh-04-learning-area-match"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-nuzh-04-reset-match-btn" class="btn btn-secondary">Ricomincia</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 5 (public) — Test: 10 scelta multipla + 10 abbinamento + 10 da scrivere -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-nuzh-9">
+            <span class="exercise-type">Quiz</span>
+            <h3 class="exercise-title">ТЕСТ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-nuzh-9" data-access="public" hidden>
+            <section id="nuzh-9-deck" class="universal-dd">
+                <div id="nuzh-9-cards-container"></div>
+                <div class="fca01-nav">
+                    <button id="nuzh-9-deck-prev" class="fca01-btn-nav" disabled>← INDIETRO</button>
+                    <span id="nuzh-9-deck-counter" class="fca01-counter">1 / 1</span>
+                    <button id="nuzh-9-deck-next" class="btn btn-primary">AVANTI →</button>
+                </div>
+            </section>
+        </div>
 
     </main>
+
+    <section class="unlock-cta">
+        <a href="https://buy.stripe.com/00w6oHaiAgRLdfsbKB3ZK0c" class="unlock-cta-btn" target="_blank" rel="noopener noreferrer">Sblocca tutti gli esercizi</a>
+    </section>
 
     <footer class="level-footer">
         <a href="/livello_elementare/aspetto/si-puo-bisogna-non-si-puo/" class="back-link">&larr; Torna indietro</a>
     </footer>
 
-    <script type="module" src="exercises.js"></script>
+    <script type="module" src="./exercises.js"></script>
 </body>
 </html>
