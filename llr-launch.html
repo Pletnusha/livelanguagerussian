@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accesso LLR → Esercizi</title>
+  <style>
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      max-width: 32rem;
+      margin: 4rem auto;
+      padding: 0 1.25rem;
+      color: #1a1a1a;
+      background: linear-gradient(160deg, #f7f3ec 0%, #e8eef5 100%);
+      min-height: 100vh;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    p { line-height: 1.5; color: #444; }
+    .box {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid #d5cfc4;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .err { color: #8b1e1e; }
+  </style>
+    <script src="/assets/js/llr-analytics.js" defer></script>
+</head>
+<body>
+  <h1>LiveLanguage Russian</h1>
+  <p>Stiamo aprendo l’esercizio dal tuo account <strong>livelanguagerussian.cloud</strong>…</p>
+  <div class="box" id="status">Verifica token in corso…</div>
+
+  <script>
+    (function () {
+      var LLR_API =
+        (window.LLR_API_BASE || 'https://livelanguagerussian.cloud') +
+        '/api/exercises/public/consume-launch';
+      var params = new URLSearchParams(window.location.search);
+      var token = params.get('token');
+      var statusEl = document.getElementById('status');
+
+      function fail(msg) {
+        statusEl.className = 'box err';
+        statusEl.textContent = msg;
+      }
+
+      if (!token) {
+        fail('Token mancante. Torna alla dashboard studente su livelanguagerussian.cloud e scegli di nuovo l’argomento.');
+        return;
+      }
+
+      fetch(LLR_API, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ token: token }),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok) throw new Error(data.message || data.error || 'Token non valido');
+            return data;
+          });
+        })
+        .then(function (data) {
+          statusEl.textContent = data.message || 'Reindirizzamento…';
+          var target = data.redirect;
+          if (!target) {
+            fail('Nessun URL di destinazione ricevuto.');
+            return;
+          }
+          window.location.replace(target);
+        })
+        .catch(function (err) {
+          fail(err.message || 'Errore di accesso');
+        });
+    })();
+  </script>
+</body>
+</html>
