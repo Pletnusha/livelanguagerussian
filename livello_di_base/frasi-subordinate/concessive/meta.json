@@ -1,0 +1,18 @@
+{
+  "id": "b2-frasi-subordinate-concessive",
+  "url": "/livello_di_base/frasi-subordinate/concessive/",
+  "level": "b2",
+  "doc_type": "exercise",
+  "cluster": [
+    "azione"
+  ],
+  "grammatica": [
+    "frasi-subordinate/concessive"
+  ],
+  "complementi": [],
+  "lessico": [],
+  "title_ru": "УСТУПИТЕЛЬНЫЕ ПРИДАТОЧНЫЕ",
+  "title_it": "Le concessive: хотя, несмотря на то что",
+  "source_doc": "b2-frasi-subordinate",
+  "focus": "concessive"
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УСТУПИТЕЛЬНЫЕ ПРИДАТОЧНЫЕ - LIVE LANGUAGE_RUSSIAN</title>
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/access-control.css">
+    <link rel="stylesheet" href="/livello_elementare/complementi/complementi.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        document.documentElement.style.visibility = 'hidden';
+        (async () => {
+            const SUPABASE_URL = 'https://itjjgblqdpopzoxqeufd.supabase.co';
+            const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml0ampnYmxxZHBvcHpveHFldWZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA2MTY5OTUsImV4cCI6MjA4NjE5Mjk5NX0.hIcwr45dq4ApcAWH6dP_ZyE9UA7XXQ2jvuEAD1YR5Mc';
+            await new Promise((res, rej) => {
+                const s = document.createElement('script');
+                s.src = 'https://unpkg.com/@supabase/supabase-js@2.46.1/dist/umd/supabase.js';
+                s.onload = res; s.onerror = rej;
+                document.head.appendChild(s);
+            });
+            const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            const { data: { session } } = await client.auth.getSession();
+            if (!session) {
+                window.location.href = '/login.html?redirect=livello_di_base/frasi-subordinate/concessive';
+            } else {
+                document.documentElement.style.visibility = '';
+            }
+        })();
+    </script>
+</head>
+<body class="page-concessive">
+
+    <section class="argomento-header">
+        <h1 class="argomento-title">УСТУПИТЕЛЬНЫЕ ПРИДАТОЧНЫЕ</h1>
+        <p class="argomento-focus">Le concessive ·&nbsp;хотя, несмотря на&nbsp;то&nbsp;что</p>
+    </section>
+
+    <main class="exercises-section">
+
+        <!-- ============================================================ -->
+        <!-- Collegamento all'hub «Сложноподчинённые предложения» -->
+        <!-- ============================================================ -->
+        <a href="/livello_di_base/frasi-subordinate/" class="exercise-card" style="display: block; text-decoration: none; color: inherit;">
+            <h3 class="exercise-title">СЛОЖНОПОДЧИНЁННЫЕ ПРЕДЛОЖЕНИЯ</h3>
+        </a>
+
+        <!-- ============================================================ -->
+        <!-- Panel 1 (public) — Drag &amp; Drop -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-conc-1">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">КАК РОЖДАЛСЯ «ЩЕЛКУНЧИК»</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-conc-1" data-access="public" hidden>
+            <div id="ex-dragdrop-conc-01" class="universal-dd">
+                <div id="ex-dragdrop-conc-01-container"></div>
+                <div id="ex-dragdrop-conc-01-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 2 (student) — Drag &amp; Drop -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-conc-2">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">ЧЕРЕЗ СИЛУ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-conc-2" data-access="student" hidden>
+            <div id="ex-dragdrop-conc-02" class="universal-dd">
+                <div id="ex-dragdrop-conc-02-container"></div>
+                <div id="ex-dragdrop-conc-02-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+
+        <!-- ============================================================ -->
+        <!-- Panel 3 (public) — Flashcards -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-conc-3">
+            <span class="exercise-type">Flashcards</span>
+            <h3 class="exercise-title">ОТ ЗАКАЗА ДО ПРЕМЬЕРЫ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-conc-3" data-access="public" hidden>
+            <section id="ex-flashcards-conc-03">
+                <div class="fca01-header">
+                    <h2>ОТ ЗАКАЗА ДО ПРЕМЬЕРЫ</h2>
+                    <p>Scegliere modalità</p>
+                </div>
+
+                <div class="fca01-mode-buttons">
+                    <button class="fca01-mode-btn active" data-mode="study">ESPLORARE</button>
+                    <button class="fca01-mode-btn" data-mode="quiz">QUIZ</button>
+                    <button class="fca01-mode-btn" data-mode="match">MATCH</button>
+                </div>
+
+                <div id="ex-flashcards-conc-03-section-study" class="fca01-section visible">
+                    <div id="ex-flashcards-conc-03-learning-area-study"></div>
+                    <div class="fca01-nav">
+                        <button id="ex-flashcards-conc-03-prev-btn" class="fca01-btn-nav">← INDIETRO</button>
+                        <span id="ex-flashcards-conc-03-counter" class="fca01-counter">1 / 1</span>
+                        <button id="ex-flashcards-conc-03-next-btn" class="btn btn-primary">AVANTI →</button>
+                    </div>
+                </div>
+
+                <div id="ex-flashcards-conc-03-section-quiz" class="fca01-section">
+                    <div id="ex-flashcards-conc-03-learning-area-quiz"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-conc-03-start-quiz-btn" class="btn btn-primary hidden">Nuova domanda</button>
+                    </div>
+                </div>
+
+                <div id="ex-flashcards-conc-03-section-match" class="fca01-section">
+                    <div id="ex-flashcards-conc-03-learning-area-match"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-conc-03-reset-match-btn" class="btn btn-secondary">Ricomincia</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 4 (paid) — Drag &amp; Drop -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-conc-4">
+            <span class="exercise-type">Drag &amp; Drop</span>
+            <h3 class="exercise-title">НЕСМОТРЯ НИ&nbsp;НА&nbsp;ЧТО</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-conc-4" data-access="paid" hidden>
+            <div id="ex-dragdrop-conc-04" class="universal-dd">
+                <div id="ex-dragdrop-conc-04-container"></div>
+                <div id="ex-dragdrop-conc-04-completion" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 5 (paid) — Flashcards -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-conc-5">
+            <span class="exercise-type">Flashcards</span>
+            <h3 class="exercise-title">ДРУГИМИ СЛОВАМИ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-conc-5" data-access="paid" hidden>
+            <section id="ex-flashcards-conc-05">
+                <div class="fca01-header">
+                    <h2>ДРУГИМИ СЛОВАМИ</h2>
+                    <p>Scegliere modalità</p>
+                </div>
+
+                <div class="fca01-mode-buttons">
+                    <button class="fca01-mode-btn active" data-mode="study">ESPLORARE</button>
+                    <button class="fca01-mode-btn" data-mode="quiz">QUIZ</button>
+                    <button class="fca01-mode-btn" data-mode="match">MATCH</button>
+                </div>
+
+                <div id="ex-flashcards-conc-05-section-study" class="fca01-section visible">
+                    <div id="ex-flashcards-conc-05-learning-area-study"></div>
+                    <div class="fca01-nav">
+                        <button id="ex-flashcards-conc-05-prev-btn" class="fca01-btn-nav">← INDIETRO</button>
+                        <span id="ex-flashcards-conc-05-counter" class="fca01-counter">1 / 1</span>
+                        <button id="ex-flashcards-conc-05-next-btn" class="btn btn-primary">AVANTI →</button>
+                    </div>
+                </div>
+
+                <div id="ex-flashcards-conc-05-section-quiz" class="fca01-section">
+                    <div id="ex-flashcards-conc-05-learning-area-quiz"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-conc-05-start-quiz-btn" class="btn btn-primary hidden">Nuova domanda</button>
+                    </div>
+                </div>
+
+                <div id="ex-flashcards-conc-05-section-match" class="fca01-section">
+                    <div id="ex-flashcards-conc-05-learning-area-match"></div>
+                    <div class="fca01-center-btn">
+                        <button id="ex-flashcards-conc-05-reset-match-btn" class="btn btn-secondary">Ricomincia</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 6 (student) — GapText -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-conc-6">
+            <span class="exercise-type">Scrivi</span>
+            <h3 class="exercise-title">«ЩЕЛКУНЧИК», ИЛИ БАЛЕТ, КОТОРЫЙ НЕ&nbsp;НРАВИЛСЯ СВОЕМУ АВТОРУ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-conc-6" data-access="student" hidden>
+            <div id="ex-gaptext-conc-06">
+                <div id="ex-gaptext-conc-06-container"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- Panel 7 (public) — Test: 10 scelta multipla + 10 abbinamento + 10 da scrivere -->
+        <!-- ============================================================ -->
+        <article class="exercise-card" data-status="open" data-target="panel-conc-7">
+            <span class="exercise-type">Quiz</span>
+            <h3 class="exercise-title">ТЕСТ</h3>
+        </article>
+
+        <div class="exercise-panel" id="panel-conc-7" data-access="public" hidden>
+            <section id="conc-7-deck" class="universal-dd">
+                <div id="conc-7-cards-container"></div>
+                <div class="fca01-nav">
+                    <button id="conc-7-deck-prev" class="fca01-btn-nav" disabled>← INDIETRO</button>
+                    <span id="conc-7-deck-counter" class="fca01-counter">1 / 1</span>
+                    <button id="conc-7-deck-next" class="btn btn-primary">AVANTI →</button>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <section class="unlock-cta">
+        <a href="https://buy.stripe.com/00w6oHaiAgRLdfsbKB3ZK0c" class="unlock-cta-btn" target="_blank" rel="noopener noreferrer">Sblocca tutti gli esercizi</a>
+    </section>
+
+    <footer class="level-footer">
+        <a href="/livello_di_base/frasi-subordinate/" class="back-link">&larr; Torna indietro</a>
+    </footer>
+
+    <script type="module" src="./exercises.js"></script>
+</body>
+</html>
