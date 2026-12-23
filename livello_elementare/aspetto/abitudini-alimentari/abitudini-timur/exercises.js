@@ -252,13 +252,31 @@ const p3exercises = [
 ];
 
 // ============================================================
+// PANEL 4 — Flashcard · public
+// «ГДЕ? ЧТО? С КЕМ?»: due lati — inizio della frase → circostanza / complemento dal testo PM «Тимур»; con spiegazioni. *2: «он» → «Тимур»; *3: due frasi unite; *5, *7, *8: parti spostate (*5: «туда» → «на рынок»); *6: «Тимур и Женя спорят» → «Тимур спорит с Женей»; *9: «Веганского меню нет» → «В баре нет…»; *10: aggiunto «в пятницу в баре». Mai tra le sbagliate: «в парк» (1), «контейнер хумуса» (8). «В интернете» escluso: nel MATCH si confonde con «на рынке»
+// ============================================================
+const p4cards = [
+    { front: "Каждое утро Тимур бегает", back: "в парке", distractors: ["на парке", "в парка"], explanation: "Dove corre? в + prepositivo." },
+    { front: "После пробежки Тимур завтракает: овсянка", back: "с бананом и орехами", distractors: ["с банана и орехов", "с банан и орехи"], explanation: "С + strumentale: con la banana e la frutta secca." },
+    { front: "Тимур обожает готовить и хочет написать", back: "книгу веганских рецептов", distractors: ["книга веганских рецептов", "книгу веганские рецепты"], explanation: "Написать что? accusativo: книгу. Libro di che cosa? genitivo: рецептов." },
+    { front: "Овощи и фрукты Тимур покупает", back: "на рынке", distractors: ["на рынок", "в рынке"], explanation: "Dove compra? на + prepositivo. «На рынок» = dove va." },
+    { front: "Тимур несёт её сумки: он ходит на рынок", back: "с Катей", distractors: ["с Катя", "с Кати"], explanation: "Con chi? с + strumentale." },
+    { front: "Тимур часто спорит", back: "с Женей", distractors: ["с Женя", "с Жени"], explanation: "Con chi discute? с + strumentale." },
+    { front: "У Тимура всегда есть аргументы: он читает", back: "научные статьи", distractors: ["научных статей", "научным статьям"], explanation: "Читать что? accusativo; qui è uguale al nominativo." },
+    { front: "Контейнер с хумусом у Тимура всегда", back: "в рюкзаке", distractors: ["в рюкзак", "в рюкзака"], explanation: "Dov'è? в + prepositivo." },
+    { front: "В баре нет", back: "веганского меню", distractors: ["веганское меню", "веганскому меню"], explanation: "Нет + genitivo. «Меню» non cambia, l'aggettivo sì." },
+    { front: "В пятницу в баре Тимур заказывает", back: "картошку фри и воду", distractors: ["картошка фри и вода", "картошкой фри и водой"], explanation: "Заказывать что? accusativo. «Фри» non cambia." }
+];
+
+// ============================================================
 // PANEL MANAGER
 // ============================================================
 const initializers = {
     'panel-tim-1': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-01', exercises: p1exercises }),
     'panel-tim-gap': () => new GapTextExercise({ rootId: 'ex-gaptext-tim-gap', instruction: pGapInstruction, paragraphs: pGapParagraphs, gaps: pGapGaps, showHints: true }),
     'panel-tim-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-02', exercises: p2exercises }),
-    'panel-tim-3': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-03', exercises: p3exercises })
+    'panel-tim-3': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-03', exercises: p3exercises }),
+    'panel-tim-4': () => new FlashcardExercise({ rootId: 'ex-flashcards-tim-04', cards: p4cards })
 };
 
 initPanelManager({ initializers, enableAccessControl: true });
