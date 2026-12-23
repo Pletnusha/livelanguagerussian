@@ -269,6 +269,23 @@ const p4cards = [
 ];
 
 // ============================================================
+// PANEL 5 — Flashcard · student
+// «ВСЕГДА ИЛИ ХОЧЕТ?»: due lati — inizio con marcatore → verbo + seguito; scelta dell'aspetto, frasi dal testo PM «Тимур»; senza spiegazioni. *3, *6: due frasi unite; *4: «он» → «Тимур»; *5, *6, *7: aggiunto «обычно»; *6: «на рынке» → «там»; *9: parti spostate, aggiunto «часто». «Обожает готовить» escluso: nel MATCH «готовить» va bene anche dopo «хочет»
+// ============================================================
+const p5cards = [
+    { front: "Каждое утро Тимур", back: "бегает в парке", distractors: ["побегает в парке", "бегать в парке"] },
+    { front: "Тимур недавно", back: "стал веганом", distractors: ["становится веганом", "стать веганом"] },
+    { front: "Тимур обожает готовить и всегда", back: "считает каждый грамм", distractors: ["посчитает каждый грамм", "считать каждый грамм"] },
+    { front: "Тимур хочет", back: "написать книгу веганских рецептов", distractors: ["писать книгу веганских рецептов", "напишет книгу веганских рецептов"] },
+    { front: "Обычно после пробежки Тимур", back: "завтракает", distractors: ["позавтракает", "завтракать"] },
+    { front: "Тимур ходит на рынок с Катей: он обычно", back: "покупает там овощи и фрукты", distractors: ["купит там овощи и фрукты", "покупать там овощи и фрукты"] },
+    { front: "Злаки, бобовые и биодобавки Тимур обычно", back: "заказывает в интернете", distractors: ["закажет в интернете", "заказывать в интернете"] },
+    { front: "Тимур и Женя часто", back: "спорят: полезно веганство или нет?", distractors: ["поспорят: полезно веганство или нет?", "спорить: полезно веганство или нет?"] },
+    { front: "У Тимура всегда есть аргументы: он часто", back: "читает научные статьи", distractors: ["прочитает научные статьи", "читать научные статьи"] },
+    { front: "В пятницу в баре Тимур долго", back: "читает меню", distractors: ["прочитает меню", "читать меню"] }
+];
+
+// ============================================================
 // PANEL MANAGER
 // ============================================================
 const initializers = {
@@ -276,7 +293,8 @@ const initializers = {
     'panel-tim-gap': () => new GapTextExercise({ rootId: 'ex-gaptext-tim-gap', instruction: pGapInstruction, paragraphs: pGapParagraphs, gaps: pGapGaps, showHints: true }),
     'panel-tim-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-02', exercises: p2exercises }),
     'panel-tim-3': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-03', exercises: p3exercises }),
-    'panel-tim-4': () => new FlashcardExercise({ rootId: 'ex-flashcards-tim-04', cards: p4cards })
+    'panel-tim-4': () => new FlashcardExercise({ rootId: 'ex-flashcards-tim-04', cards: p4cards }),
+    'panel-tim-5': () => new FlashcardExercise({ rootId: 'ex-flashcards-tim-05', cards: p5cards })
 };
 
 initPanelManager({ initializers, enableAccessControl: true });
