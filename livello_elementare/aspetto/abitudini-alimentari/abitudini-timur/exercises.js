@@ -118,11 +118,79 @@ const pGapGaps = {
 };
 
 // ============================================================
+// PANEL 2 — DragDrop · student
+// «ЧТО И ГДЕ»: circostanze e complementi dal testo PM «Тимур»; senza spiegazioni. *3, *4, *5, *7: «он» → «Тимур»; *7: «туда» → «на рынок». Mai tra le sbagliate: «книги» (4), «картошки фри» (10)
+// ============================================================
+const p2exercises = [
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур недавно стал {{1}}.",
+        words: ["веган", "веганом", "вегана"],
+        correctAnswers: { 1: "веганом" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Каждое утро Тимур бегает {{1}}.",
+        words: ["в парке", "на парке", "в парка"],
+        correctAnswers: { 1: "в парке" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "После пробежки Тимур завтракает: овсянка с {{1}} и орехами.",
+        words: ["банан", "банана", "бананом"],
+        correctAnswers: { 1: "бананом" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур хочет написать {{1}} веганских рецептов.",
+        words: ["книгу", "книга", "книге"],
+        correctAnswers: { 1: "книгу" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур хочет написать книгу веганских {{1}}.",
+        words: ["рецепты", "рецептами", "рецептов"],
+        correctAnswers: { 1: "рецептов" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Овощи и фрукты Тимур покупает {{1}}.",
+        words: ["в рынке", "на рынке", "на рынок"],
+        correctAnswers: { 1: "на рынке" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур ходит на рынок с {{1}} и несёт её сумки.",
+        words: ["Катей", "Катя", "Кати"],
+        correctAnswers: { 1: "Катей" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "В рюкзаке у Тимура всегда есть контейнер с {{1}}.",
+        words: ["хумус", "хумусом", "хумуса"],
+        correctAnswers: { 1: "хумусом" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Но если Андрей рядом, {{1}} скоро нет.",
+        words: ["хумус", "хумуса", "хумусом"],
+        correctAnswers: { 1: "хумуса" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур заказывает {{1}} и воду.",
+        words: ["картошка фри", "картошке фри", "картошку фри"],
+        correctAnswers: { 1: "картошку фри" }
+    }
+];
+
+// ============================================================
 // PANEL MANAGER
 // ============================================================
 const initializers = {
     'panel-tim-1': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-01', exercises: p1exercises }),
-    'panel-tim-gap': () => new GapTextExercise({ rootId: 'ex-gaptext-tim-gap', instruction: pGapInstruction, paragraphs: pGapParagraphs, gaps: pGapGaps, showHints: true })
+    'panel-tim-gap': () => new GapTextExercise({ rootId: 'ex-gaptext-tim-gap', instruction: pGapInstruction, paragraphs: pGapParagraphs, gaps: pGapGaps, showHints: true }),
+    'panel-tim-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-02', exercises: p2exercises })
 };
 
 initPanelManager({ initializers, enableAccessControl: true });
