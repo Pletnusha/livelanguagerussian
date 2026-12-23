@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-30T19:43:49.494Z",
-  "count": 76,
+  "generated": "2026-12-23T15:49:06.065Z",
+  "count": 80,
   "pages": [
     {
       "id": "a1-descrizione-dativo-nuzhen-nuzhna-nuzhny",
@@ -436,6 +436,27 @@
       "_source": "livello_elementare\\aspetto\\abitudini-alimentari\\abitudini-lena\\meta.json"
     },
     {
+      "id": "b1-azione-abitudini-alimentari-abitudini-timur",
+      "url": "/livello_elementare/aspetto/abitudini-alimentari/abitudini-timur/",
+      "level": "b1",
+      "doc_type": "exercise",
+      "cluster": [
+        "azione"
+      ],
+      "grammatica": [
+        "aspetto/perfettivo-vs-imperfettivo"
+      ],
+      "complementi": [],
+      "lessico": [
+        "cibo"
+      ],
+      "title_ru": "ТИМУР — ПРИВЫЧКИ В ЕДЕ",
+      "title_it": "Le abitudini alimentari di Тимур",
+      "source_doc": "b1-azione-abitudini-alimentari",
+      "focus": "abitudini-timur",
+      "_source": "livello_elementare\\aspetto\\abitudini-alimentari\\abitudini-timur\\meta.json"
+    },
+    {
       "id": "b1-azione-nuzhno-ili-obychno",
       "url": "/livello_elementare/azione/nuzhno-ili-obychno/",
       "level": "b1",
@@ -701,6 +722,31 @@
       "title_ru": "КОЛЛОКАТИВНЫЕ ГЛАГОЛЫ",
       "title_it": "Verbi collocativi — ставить, класть, вешать nella vita quotidiana",
       "_source": "livello_elementare\\azione\\verbi-collocativi\\meta.json"
+    },
+    {
+      "id": "b1-azione-verbi-collocativi-novyj-god",
+      "url": "/livello_elementare/azione/verbi-collocativi/novyj-god/",
+      "level": "b1",
+      "doc_type": "exercise",
+      "cluster": [
+        "azione"
+      ],
+      "grammatica": [
+        "verbi/collocativi",
+        "verbi/posizione"
+      ],
+      "complementi": [
+        "stato-in-luogo",
+        "moto-a-luogo"
+      ],
+      "lessico": [
+        "feste/capodanno"
+      ],
+      "title_ru": "НОВЫЙ ГОД",
+      "title_it": "Capodanno: стоит — поставить, висит — повесить, лежит — положить, сидит — посадить",
+      "source_doc": "b1-azione-verbi-collocativi",
+      "focus": "novyj-god",
+      "_source": "livello_elementare\\azione\\verbi-collocativi\\novyj-god\\meta.json"
     },
     {
       "id": "b1-azione-verbi-di-moto-con-prefissi",
@@ -1476,6 +1522,42 @@
       "title_ru": "ГЛАГОЛЫ ПОЛОЖЕНИЯ",
       "title_it": "Verbi di posizione — стоять, лежать, сидеть, висеть e verbi collocativi",
       "_source": "livello_elementare\\luogo-e-tempo\\verbi-di-posizione\\meta.json"
+    },
+    {
+      "id": "b2-frasi-subordinate",
+      "url": "/livello_di_base/frasi-subordinate/",
+      "level": "b2",
+      "doc_type": "hub",
+      "cluster": [
+        "azione"
+      ],
+      "grammatica": [
+        "frasi-subordinate"
+      ],
+      "complementi": [],
+      "lessico": [],
+      "title_ru": "СЛОЖНОПОДЧИНЁННЫЕ ПРЕДЛОЖЕНИЯ",
+      "title_it": "Le frasi subordinate",
+      "_source": "livello_di_base\\frasi-subordinate\\meta.json"
+    },
+    {
+      "id": "b2-frasi-subordinate-concessive",
+      "url": "/livello_di_base/frasi-subordinate/concessive/",
+      "level": "b2",
+      "doc_type": "exercise",
+      "cluster": [
+        "azione"
+      ],
+      "grammatica": [
+        "frasi-subordinate/concessive"
+      ],
+      "complementi": [],
+      "lessico": [],
+      "title_ru": "УСТУПИТЕЛЬНЫЕ ПРИДАТОЧНЫЕ",
+      "title_it": "Le concessive: хотя, несмотря на то что",
+      "source_doc": "b2-frasi-subordinate",
+      "focus": "concessive",
+      "_source": "livello_di_base\\frasi-subordinate\\concessive\\meta.json"
     }
   ]
 }

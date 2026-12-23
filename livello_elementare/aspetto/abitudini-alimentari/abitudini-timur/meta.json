@@ -1,0 +1,20 @@
+{
+  "id": "b1-azione-abitudini-alimentari-abitudini-timur",
+  "url": "/livello_elementare/aspetto/abitudini-alimentari/abitudini-timur/",
+  "level": "b1",
+  "doc_type": "exercise",
+  "cluster": [
+    "azione"
+  ],
+  "grammatica": [
+    "aspetto/perfettivo-vs-imperfettivo"
+  ],
+  "complementi": [],
+  "lessico": [
+    "cibo"
+  ],
+  "title_ru": "ТИМУР — ПРИВЫЧКИ В ЕДЕ",
+  "title_it": "Le abitudini alimentari di Тимур",
+  "source_doc": "b1-azione-abitudini-alimentari",
+  "focus": "abitudini-timur"
+}
