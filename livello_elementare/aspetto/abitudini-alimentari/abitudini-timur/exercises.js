@@ -185,12 +185,80 @@ const p2exercises = [
 ];
 
 // ============================================================
+// PANEL 3 — DragDrop · paid
+// «ОБЫЧНЫЙ ДЕНЬ»: solo aspetto, solo frasi dal testo PM «Тимур» (PM 23.12.2026: niente frasi di altri personaggi); senza spiegazioni. Marcatori aggiunti: обычно (*2, *8), всегда (*7), часто (*10)
+// ============================================================
+const p3exercises = [
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Каждое утро Тимур {{1}} в парке.",
+        words: ["побегает", "бегать", "бегает"],
+        correctAnswers: { 1: "бегает" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Обычно после пробежки Тимур {{1}}.",
+        words: ["завтракает", "позавтракает", "завтракать"],
+        correctAnswers: { 1: "завтракает" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур хочет {{1}} книгу веганских рецептов.",
+        words: ["писать", "напишет", "написать"],
+        correctAnswers: { 1: "написать" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур обожает {{1}}.",
+        words: ["приготовить", "готовить", "готовит"],
+        correctAnswers: { 1: "готовить" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур недавно {{1}} веганом.",
+        words: ["становится", "стал", "стать"],
+        correctAnswers: { 1: "стал" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур всегда {{1}} каждый грамм.",
+        words: ["считает", "посчитает", "считать"],
+        correctAnswers: { 1: "считает" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Овощи и фрукты Тимур всегда {{1}} на рынке.",
+        words: ["купит", "покупать", "покупает"],
+        correctAnswers: { 1: "покупает" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Злаки, бобовые и биодобавки Тимур обычно {{1}} в интернете.",
+        words: ["закажет", "заказывает", "заказывать"],
+        correctAnswers: { 1: "заказывает" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур и Женя часто {{1}}: полезно веганство или нет?",
+        words: ["спорят", "поспорят", "спорить"],
+        correctAnswers: { 1: "спорят" }
+    },
+    {
+        instruction: "Trascina la forma giusta.",
+        text: "Тимур часто {{1}} научные статьи, поэтому у него всегда есть аргументы.",
+        words: ["читает", "прочитает", "читать"],
+        correctAnswers: { 1: "читает" }
+    }
+];
+
+// ============================================================
 // PANEL MANAGER
 // ============================================================
 const initializers = {
     'panel-tim-1': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-01', exercises: p1exercises }),
     'panel-tim-gap': () => new GapTextExercise({ rootId: 'ex-gaptext-tim-gap', instruction: pGapInstruction, paragraphs: pGapParagraphs, gaps: pGapGaps, showHints: true }),
-    'panel-tim-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-02', exercises: p2exercises })
+    'panel-tim-2': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-02', exercises: p2exercises }),
+    'panel-tim-3': () => new DragDropExercise({ rootId: 'ex-dragdrop-tim-03', exercises: p3exercises })
 };
 
 initPanelManager({ initializers, enableAccessControl: true });
