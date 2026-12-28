@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T17:06:57.525Z",
-  "count": 80,
+  "generated": "2026-12-28T16:07:48.561Z",
+  "count": 82,
   "pages": [
     {
       "id": "a1-descrizione-dativo-nuzhen-nuzhna-nuzhny",
@@ -707,6 +707,45 @@
       "source_doc": "b1-azione-si-puo-bisogna-non-si-puo",
       "focus": "si-puo",
       "_source": "livello_elementare\\aspetto\\si-puo-bisogna-non-si-puo\\si-puo\\meta.json"
+    },
+    {
+      "id": "b1-azione-transitivi-riflessivi",
+      "url": "/livello_elementare/azione/transitivi-riflessivi/",
+      "level": "b1",
+      "doc_type": "hub",
+      "cluster": [
+        "azione"
+      ],
+      "grammatica": [],
+      "complementi": [],
+      "lessico": [],
+      "title_ru": "ПЕРЕХОДНЫЕ И ВОЗВРАТНЫЕ ГЛАГОЛЫ",
+      "title_it": "Verbi transitivi e riflessivi — встречать кого? встречаться с кем?",
+      "_source": "livello_elementare\\azione\\transitivi-riflessivi\\meta.json"
+    },
+    {
+      "id": "b1-azione-transitivi-riflessivi-novyj-god-kak-gost",
+      "url": "/livello_elementare/azione/transitivi-riflessivi/novyj-god-kak-gost/",
+      "level": "b1",
+      "doc_type": "exercise",
+      "cluster": [
+        "azione"
+      ],
+      "grammatica": [
+        "complementi/oggetto-diretto-accusativo"
+      ],
+      "complementi": [
+        "moto-a-luogo",
+        "stato-in-luogo"
+      ],
+      "lessico": [
+        "feste/capodanno"
+      ],
+      "title_ru": "НОВЫЙ ГОД КАК ГОСТЬ",
+      "title_it": "Capodanno: встречать гостя, встречать Новый год; обнимать, обниматься; куда? где?",
+      "source_doc": "b1-azione-transitivi-riflessivi",
+      "focus": "novyj-god-kak-gost",
+      "_source": "livello_elementare\\azione\\transitivi-riflessivi\\novyj-god-kak-gost\\meta.json"
     },
     {
       "id": "b1-azione-verbi-collocativi",

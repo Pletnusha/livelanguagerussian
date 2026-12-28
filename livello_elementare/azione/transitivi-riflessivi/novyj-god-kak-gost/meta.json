@@ -1,0 +1,23 @@
+{
+  "id": "b1-azione-transitivi-riflessivi-novyj-god-kak-gost",
+  "url": "/livello_elementare/azione/transitivi-riflessivi/novyj-god-kak-gost/",
+  "level": "b1",
+  "doc_type": "exercise",
+  "cluster": [
+    "azione"
+  ],
+  "grammatica": [
+    "complementi/oggetto-diretto-accusativo"
+  ],
+  "complementi": [
+    "moto-a-luogo",
+    "stato-in-luogo"
+  ],
+  "lessico": [
+    "feste/capodanno"
+  ],
+  "title_ru": "НОВЫЙ ГОД КАК ГОСТЬ",
+  "title_it": "Capodanno: встречать гостя, встречать Новый год; обнимать, обниматься; куда? где?",
+  "source_doc": "b1-azione-transitivi-riflessivi",
+  "focus": "novyj-god-kak-gost"
+}
