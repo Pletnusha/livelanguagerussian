@@ -330,7 +330,10 @@ export default class FlashcardExercise {
             feedbackEl.textContent = "✨ OTTIMO!";
             feedbackEl.className = "fca01-match-feedback correct";
             this.selectedMatchCard = null;
-            setTimeout(() => { feedbackEl.textContent = ""; }, 1000);
+            setTimeout(() => {
+                // The end-of-round message (with the "Round N" button) must stay visible.
+                if (feedbackEl.textContent === "✨ OTTIMO!") feedbackEl.textContent = "";
+            }, 1000);
 
             const matchedFront = previousCard.dataset.type === 'front'
                 ? previousCard.textContent.trim()
